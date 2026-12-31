@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW YEAR COUNTDOWN</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background-color: #c51e32;
+    background-image:
+        radial-gradient(circle, #ffffff 2px, transparent 3px),
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(255,255,255,0.12) 36px,
+            rgba(255,255,255,0.12) 40px
+        );
+
+    background-size: 65px 65px, 100% 100%;
+}
+
+/* Christmas decorations */
+
+.decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 25px;
+    opacity: 0.85;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-9px) rotate(8deg); }
+}
+
+header {
+    text-align: center;
+    padding: 65px 15px 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    color: #ffe7e7;
+    margin-bottom: 17px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 76px);
+    font-weight: 1000;
+    letter-spacing: 3px;
+    text-shadow: 4px 5px 0px #8b1021;
+}
+
+.header-line {
+    width: 100px;
+    height: 5px;
+    background: white;
+    margin: 22px auto;
+    border-radius: 10px;
+}
+
+.description {
+    font-size: 15px;
+    color: #ffe6e6;
+    letter-spacing: 1px;
+}
+
+/* Countdown area */
+
+.countdowns {
+    position: relative;
+    z-index: 1;
+    width: min(1000px, 92%);
+    margin: 35px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.countdown-card {
+    background: #fffafa;
+    color: #b71930;
+    border: 5px solid white;
+    border-radius: 15px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 12px 0 rgba(90,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown-card::before {
+    content: "❄";
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 25px;
+    color: #e5c8c8;
+}
+
+.countdown-card::after {
+    content: "❄";
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 25px;
+    color: #e5c8c8;
+}
+
+.timezone {
+    font-size: 27px;
+    font-weight: 1000;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.target-time {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+.time-unit {
+    min-width: 65px;
+}
+
+.number {
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 1000;
+    line-height: 1;
+    color: #c51e32;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.colon {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: -15px;
+    color: #d5a0a0;
+}
+
+.card-footer {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #ffe3e3;
+    letter-spacing: 2px;
+}
+
+/* Mobile */
+
+@media(max-width: 650px) {
+    .countdowns {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    header {
+        padding-top: 45px;
+    }
+
+    .countdown-card {
+        padding: 30px 10px;
+    }
+
+    .time-unit {
+        min-width: 58px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decorations" id="decorations"></div>
+
+<header>
+    <div class="subtitle">🎄 THE MOST WONDERFUL TIME OF THE YEAR 🎄</div>
+
+    <h1>NEW YEAR<br>COUNTDOWN</h1>
+
+    <div class="header-line"></div>
+
+    <p class="description">
+        Counting down to a brand new year!
+    </p>
+</header>
+
+<main class="countdowns">
+
+    <!-- GMT +1 -->
+
+    <section class="countdown-card">
+        <div class="timezone">GMT +1</div>
+        <div class="target-time">NEW YEAR · 12:00 AM / 00:00</div>
+
+        <div class="timer">
+            <div class="time-unit">
+                <div class="number" id="h1">00</div>
+                <div class="unit-label">HOURS</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="m1">00</div>
+                <div class="unit-label">MINUTES</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="s1">00</div>
+                <div class="unit-label">SECONDS</div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            UNTIL MIDNIGHT · GMT+1
+        </div>
+    </section>
+
+    <!-- GMT +3 -->
+
+    <section class="countdown-card">
+        <div class="timezone">GMT +3</div>
+        <div class="target-time">NEW YEAR · 12:00 AM / 00:00</div>
+
+        <div class="timer">
+            <div class="time-unit">
+                <div class="number" id="h3">00</div>
+                <div class="unit-label">HOURS</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="m3">00</div>
+                <div class="unit-label">MINUTES</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="s3">00</div>
+                <div class="unit-label">SECONDS</div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            UNTIL MIDNIGHT · GMT+3
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    ❄ HAPPY NEW YEAR! ❄
+    <br><br>
+    MADE FOR THE NEW YEAR CELEBRATION
+</footer>
+
+<script>
+
+// Christmas wrapping paper decorations
+
+const symbols = [
+    "🎄", "🍬", "❄️", "🎁",
+    "⭐", "🔔", "🎅", "🦌"
+];
+
+const decorations = document.getElementById("decorations");
+
+for (let i = 0; i < 45; i++) {
+    const item = document.createElement("div");
+
+    item.className = "decoration";
+    item.textContent = symbols[i % symbols.length];
+
+    item.style.left = Math.random() * 100 + "%";
+    item.style.top = Math.random() * 100 + "%";
+    item.style.fontSize = (17 + Math.random() * 15) + "px";
+    item.style.animationDelay = Math.random() * 4 + "s";
+    item.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    decorations.appendChild(item);
+}
+
+// Countdown calculation
+
+function updateCountdown(offset, prefix) {
+
+    const now = Date.now();
+
+    // Convert current time to the selected GMT timezone
+    const localTime = new Date(now + offset * 60 * 60 * 1000);
+
+    const currentYear = localTime.getUTCFullYear();
+
+    // Next January 1st at exactly 00:00
+    const target = Date.UTC(
+        currentYear + 1,
+        0,
+        1,
+        0, 0, 0
+    ) - offset * 60 * 60 * 1000;
+
+    let difference = Math.max(0, target - now);
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("h" + prefix).textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("m" + prefix).textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("s" + prefix).textContent =
+        String(seconds).padStart(2, "0");
+}
+
+function updateAll() {
+    updateCountdown(1, "1");
+    updateCountdown(3, "3");
+}
+
+updateAll();
+
+setInterval(updateAll, 1000);
+
+</script>
+
+</body>
+</html>
