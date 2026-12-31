@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -369,8 +368,6 @@ footer {
     }
 }
 
-/* DISABLE ANIMATION WHEN RESTORING CURRENT STAGE */
-
 #concreteCrack.no-animation {
     animation: none !important;
 }
@@ -385,14 +382,138 @@ footer {
     opacity: 1;
 }
 
-/* THE ONLY PIECE THAT REMAINS */
-
 #concreteCrack .bottom-left-piece {
     fill: #191c20;
     stroke: #aeb4bc;
     stroke-width: 3;
     stroke-linejoin: bevel;
     filter: drop-shadow(0 5px 8px rgba(0,0,0,.7));
+}
+
+/* ONE-MINUTE VIDEO */
+
+#deepVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 100;
+    display: none;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+#deepVideo.active {
+    display: flex;
+}
+
+.deep-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: clamp(38px, 9vw, 105px);
+    font-weight: 1000;
+    letter-spacing: 5px;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    text-shadow: 0 0 25px rgba(255,255,255,.2);
+}
+
+.deep-text.enter {
+    animation: deepEnter .65s ease forwards;
+}
+
+.deep-text.exit-right {
+    animation: deepExitRight .65s ease forwards;
+}
+
+.deep-text.exit-left {
+    animation: deepExitLeft .4s ease forwards;
+}
+
+@keyframes deepEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.75);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes deepExitRight {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+    to {
+        opacity: 0;
+        transform: translate(150%, -50%);
+    }
+}
+
+@keyframes deepExitLeft {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-180%, -50%);
+    }
+}
+
+/* VIDEO END CRACK */
+
+#videoCrack {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#videoCrack.show {
+    opacity: 1;
+    animation: videoCrackFlash .4s ease;
+}
+
+@keyframes videoCrackFlash {
+    0% { opacity: 0; transform: scale(1.08); }
+    40% { opacity: 1; transform: scale(.99); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+#videoCrack svg {
+    width: 100%;
+    height: 100%;
+}
+
+#threeHoursMessage {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-size: clamp(42px, 10vw, 110px);
+    font-weight: 1000;
+    letter-spacing: 4px;
+    text-shadow: 0 0 25px rgba(255,255,255,.35);
+    z-index: 3;
+    animation: announcement .5s ease;
+}
+
+#threeHoursMessage.show {
+    display: flex;
 }
 
 @media(max-width: 650px) {
@@ -416,6 +537,10 @@ footer {
     #concreteCrack:not(.stage2):not(.stage3) {
         width: 68vw;
         height: 34vh;
+    }
+
+    .deep-text {
+        letter-spacing: 2px;
     }
 }
 </style>
@@ -508,6 +633,42 @@ footer {
 
 <canvas id="fireworks"></canvas>
 <div id="concreteCrack" aria-hidden="true"></div>
+
+<!-- ONE-MINUTE VIDEO OVERLAY -->
+<div id="deepVideo">
+    <div class="deep-text" id="deepText"></div>
+
+    <div id="videoCrack">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="bevel">
+                <g stroke="#111316" stroke-width="13">
+                    <path d="M1600 20 L1480 100 L1390 190 L1280 230 L1190 330 L1070 370 L970 470 L850 500 L760 590 L640 620 L530 720 L400 770 L270 890"/>
+                    <path d="M1390 190 L1320 100 L1200 65 L1100 0"/>
+                    <path d="M1280 230 L1370 300 L1430 420 L1550 490"/>
+                    <path d="M1190 330 L1070 270 L950 290 L850 230 L740 240"/>
+                    <path d="M970 470 L1050 560 L1060 670 L1160 770"/>
+                    <path d="M760 590 L650 520 L540 540 L430 470 L310 490"/>
+                    <path d="M530 720 L640 790 L680 900"/>
+                    <path d="M850 500 L790 400 L700 350 L620 260"/>
+                    <path d="M400 770 L300 700 L180 730 L80 650"/>
+                </g>
+                <g stroke="#aeb4bc" stroke-width="3">
+                    <path d="M1595 14 L1475 94 L1385 184 L1275 224 L1185 324 L1065 364 L965 464 L845 494 L755 584 L635 614 L525 714 L395 764 L265 884"/>
+                    <path d="M1385 184 L1315 94 L1195 59 L1095 0"/>
+                    <path d="M1275 224 L1365 294 L1425 414 L1545 484"/>
+                    <path d="M1185 324 L1065 264 L945 284 L845 224 L735 234"/>
+                    <path d="M965 464 L1045 554 L1055 664 L1155 764"/>
+                    <path d="M755 584 L645 514 L535 534 L425 464 L305 484"/>
+                    <path d="M525 714 L635 784 L675 894"/>
+                    <path d="M845 494 L785 394 L695 344 L615 254"/>
+                    <path d="M395 764 L295 694 L175 724 L75 644"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <div id="threeHoursMessage">3 HOURS LEFT!</div>
+</div>
 
 <script>
 
@@ -633,9 +794,82 @@ function handleDutchEvents(dutch) {
 }
 
 
+// GONG SOUND AT 03:10:00
+
+let gongAudioContext = null;
+let previousDutchSecondsForGong = null;
+
+function unlockGongAudio() {
+    if (!gongAudioContext) {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (AudioContextClass) {
+            gongAudioContext = new AudioContextClass();
+        }
+    }
+
+    if (gongAudioContext?.state === "suspended") {
+        gongAudioContext.resume().catch(() => {});
+    }
+}
+
+function playGongSound() {
+    if (!gongAudioContext || gongAudioContext.state !== "running") {
+        return;
+    }
+
+    const now = gongAudioContext.currentTime;
+
+    const master = gongAudioContext.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.7, now + 0.08);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 7);
+    master.connect(gongAudioContext.destination);
+
+    [110, 164.81, 220, 329.63].forEach((frequency, index) => {
+        const oscillator = gongAudioContext.createOscillator();
+        const volume = gongAudioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, now);
+
+        volume.gain.setValueAtTime(
+            [0.8, 0.35, 0.2, 0.1][index],
+            now
+        );
+
+        volume.gain.exponentialRampToValueAtTime(0.0001, now + 6.5);
+
+        oscillator.connect(volume);
+        volume.connect(master);
+
+        oscillator.start(now);
+        oscillator.stop(now + 7);
+    });
+}
+
+function checkGongCountdown(dutch) {
+    const remaining = dutch.totalSeconds;
+    const storageKey = "newYearGongPlayed_" + dutch.localYear;
+
+    if (
+        previousDutchSecondsForGong !== null &&
+        previousDutchSecondsForGong > 11400 &&
+        remaining <= 11400 &&
+        remaining > 0 &&
+        !localStorage.getItem(storageKey)
+    ) {
+        playGongSound();
+        localStorage.setItem(storageKey, "true");
+    }
+
+    previousDutchSecondsForGong = remaining;
+}
+
+
 // ==================================
 // CONCRETE CRACK: THREE STAGES
-// NO LOCAL STORAGE
 // ==================================
 
 const crackElement = document.getElementById("concreteCrack");
@@ -648,53 +882,21 @@ let currentCrackStage = 0;
 function getStageOneSVG() {
     return `
     <svg viewBox="0 0 500 400" preserveAspectRatio="xMaxYMin meet">
-
-        <path class="chip"
-        d="M500 0 L500 128 L468 116 L449 137 L425 111 L399 124 L376 96 L349 112 L330 83 L309 99 L286 72 L268 90 L246 65 L224 80 L205 55 L184 69 L166 43 L145 57 L128 30 L108 44 L91 16 L76 28 L59 0 Z"
-        opacity=".48"/>
-
-        <path class="crack-shadow"
-        d="M500 42 L467 68 L450 101 L421 119 L404 153 L374 168 L356 205 L327 218 L309 250 L281 264 L267 300 L239 319 L220 357 L194 382"/>
-
-        <path class="crack-edge"
-        d="M500 37 L463 64 L446 97 L417 115 L400 149 L370 164 L352 201 L323 214 L305 246 L277 260 L263 296 L235 315 L216 353 L190 378"/>
-
-        <path class="small-crack"
-        d="M451 101 L420 88 L399 61 L370 48 L350 20"/>
-
-        <path class="crack-edge"
-        d="M448 96 L417 83 L396 56 L367 43"/>
-
-        <path class="small-crack"
-        d="M404 153 L430 174 L439 203 L466 224 L478 251"/>
-
-        <path class="crack-edge"
-        d="M409 157 L435 178 L444 207 L471 228"/>
-
-        <path class="small-crack"
-        d="M356 205 L326 190 L300 195 L278 178 L251 181"/>
-
-        <path class="crack-edge"
-        d="M351 200 L321 185 L295 190 L273 173"/>
-
-        <path class="small-crack"
-        d="M309 250 L333 276 L335 305 L356 328"/>
-
-        <path class="crack-edge"
-        d="M304 246 L328 272 L330 301"/>
-
-        <path class="small-crack"
-        d="M267 300 L238 286 L211 292 L187 278"/>
-
-        <path class="crack-edge"
-        d="M262 295 L233 281 L206 287"/>
-
-        <path class="small-crack"
-        d="M220 357 L244 373 L254 397"/>
-
-        <path class="crack-edge"
-        d="M215 352 L239 368"/>
-
+        <path class="chip" d="M500 0 L500 128 L468 116 L449 137 L425 111 L399 124 L376 96 L349 112 L330 83 L309 99 L286 72 L268 90 L246 65 L224 80 L205 55 L184 69 L166 43 L145 57 L128 30 L108 44 L91 16 L76 28 L59 0 Z" opacity=".48"/>
+        <path class="crack-shadow" d="M500 42 L467 68 L450 101 L421 119 L404 153 L374 168 L356 205 L327 218 L309 250 L281 264 L267 300 L239 319 L220 357 L194 382"/>
+        <path class="crack-edge" d="M500 37 L463 64 L446 97 L417 115 L400 149 L370 164 L352 201 L323 214 L305 246 L277 260 L263 296 L235 315 L216 353 L190 378"/>
+        <path class="small-crack" d="M451 101 L420 88 L399 61 L370 48 L350 20"/>
+        <path class="crack-edge" d="M448 96 L417 83 L396 56 L367 43"/>
+        <path class="small-crack" d="M404 153 L430 174 L439 203 L466 224 L478 251"/>
+        <path class="crack-edge" d="M409 157 L435 178 L444 207 L471 228"/>
+        <path class="small-crack" d="M356 205 L326 190 L300 195 L278 178 L251 181"/>
+        <path class="crack-edge" d="M351 200 L321 185 L295 190 L273 173"/>
+        <path class="small-crack" d="M309 250 L333 276 L335 305 L356 328"/>
+        <path class="crack-edge" d="M304 246 L328 272 L330 301"/>
+        <path class="small-crack" d="M267 300 L238 286 L211 292 L187 278"/>
+        <path class="crack-edge" d="M262 295 L233 281 L206 287"/>
+        <path class="small-crack" d="M220 357 L244 373 L254 397"/>
+        <path class="crack-edge" d="M215 352 L239 368"/>
     </svg>`;
 }
 
@@ -704,7 +906,6 @@ function getStageOneSVG() {
 function getStageTwoSVG() {
     return `
     <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-
         <g class="crack-shadow">
             <path d="M1600 20 L1480 100 L1390 190 L1280 230 L1190 330 L1070 370 L970 470 L850 500 L760 590 L640 620 L530 720 L400 770 L270 890"/>
             <path d="M1390 190 L1320 100 L1200 65 L1100 0"/>
@@ -718,7 +919,6 @@ function getStageTwoSVG() {
             <path d="M1480 100 L1530 30"/>
             <path d="M1070 370 L1100 450 L1160 490"/>
         </g>
-
         <g class="crack-edge">
             <path d="M1595 14 L1475 94 L1385 184 L1275 224 L1185 324 L1065 364 L965 464 L845 494 L755 584 L635 614 L525 714 L395 764 L265 884"/>
             <path d="M1385 184 L1315 94 L1195 59 L1095 0"/>
@@ -730,7 +930,6 @@ function getStageTwoSVG() {
             <path d="M845 494 L785 394 L695 344 L615 254"/>
             <path d="M395 764 L295 694 L175 724 L75 644"/>
         </g>
-
         <g class="small-crack">
             <path d="M1480 100 L1510 180 L1570 220"/>
             <path d="M1320 100 L1290 40 L1240 0"/>
@@ -744,7 +943,6 @@ function getStageTwoSVG() {
             <path d="M300 700 L230 640 L160 620"/>
             <path d="M180 730 L130 790 L80 820"/>
         </g>
-
     </svg>`;
 }
 
@@ -754,92 +952,60 @@ function getStageTwoSVG() {
 function getStageThreeSVG() {
     return `
     <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-
         <g class="break-away">
-
-            <g class="glass-piece"
-               style="--move-x: -220px; --move-y: -300px; --rotation: -35deg;">
+            <g class="glass-piece" style="--move-x:-220px;--move-y:-300px;--rotation:-35deg;">
                 <path class="chip" d="M1600 0 L1400 0 L1470 100 L1600 180 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: 300px; --move-y: -250px; --rotation: 45deg;">
+            <g class="glass-piece" style="--move-x:300px;--move-y:-250px;--rotation:45deg;">
                 <path class="chip" d="M1600 180 L1470 100 L1390 190 L1500 300 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: 350px; --move-y: 180px; --rotation: 65deg;">
+            <g class="glass-piece" style="--move-x:350px;--move-y:180px;--rotation:65deg;">
                 <path class="chip" d="M1600 180 L1500 300 L1600 430 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: 200px; --move-y: 350px; --rotation: 90deg;">
+            <g class="glass-piece" style="--move-x:200px;--move-y:350px;--rotation:90deg;">
                 <path class="chip" d="M1500 300 L1390 190 L1280 230 L1370 420 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -300px; --move-y: 250px; --rotation: -60deg;">
+            <g class="glass-piece" style="--move-x:-300px;--move-y:250px;--rotation:-60deg;">
                 <path class="chip" d="M1280 230 L1190 330 L1070 370 L1170 490 L1370 420 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -250px; --move-y: -300px; --rotation: 40deg;">
+            <g class="glass-piece" style="--move-x:-250px;--move-y:-300px;--rotation:40deg;">
                 <path class="chip" d="M1390 190 L1320 100 L1200 65 L1190 330 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: 100px; --move-y: 350px; --rotation: 70deg;">
+            <g class="glass-piece" style="--move-x:100px;--move-y:350px;--rotation:70deg;">
                 <path class="chip" d="M1170 490 L1070 370 L970 470 L1060 670 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -350px; --move-y: 150px; --rotation: -45deg;">
+            <g class="glass-piece" style="--move-x:-350px;--move-y:150px;--rotation:-45deg;">
                 <path class="chip" d="M970 470 L850 500 L760 590 L900 680 L1060 670 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -250px; --move-y: -350px; --rotation: 35deg;">
+            <g class="glass-piece" style="--move-x:-250px;--move-y:-350px;--rotation:35deg;">
                 <path class="chip" d="M850 500 L970 470 L850 230 L740 240 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -400px; --move-y: 300px; --rotation: -70deg;">
+            <g class="glass-piece" style="--move-x:-400px;--move-y:300px;--rotation:-70deg;">
                 <path class="chip" d="M760 590 L640 620 L530 720 L680 790 L900 680 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -300px; --move-y: 250px; --rotation: 50deg;">
+            <g class="glass-piece" style="--move-x:-300px;--move-y:250px;--rotation:50deg;">
                 <path class="chip" d="M530 720 L400 770 L270 890 L500 900 L680 790 Z"/>
             </g>
-
-            <g class="glass-piece"
-               style="--move-x: -350px; --move-y: -250px; --rotation: -50deg;">
+            <g class="glass-piece" style="--move-x:-350px;--move-y:-250px;--rotation:-50deg;">
                 <path class="chip" d="M640 620 L530 540 L430 470 L310 490 L400 770 L530 720 Z"/>
             </g>
-
         </g>
-
-        <path class="bottom-left-piece"
-        d="M0 900 L0 790 L45 815 L75 785 L105 830 L145 820 L175 900 Z"/>
-
+        <path class="bottom-left-piece" d="M0 900 L0 790 L45 815 L75 785 L105 830 L145 820 L175 900 Z"/>
     </svg>`;
 }
 
 
 // SHOW THE CORRECT CRACK STAGE
 
-function showConcreteCrack(stage, animate = true) {
-
-    if (stage === currentCrackStage) return;
+function showConcreteCrack(stage, animate = true, force = false) {
+    if (stage === currentCrackStage && !force) return;
 
     currentCrackStage = stage;
 
     crackElement.className = "";
     crackElement.innerHTML = "";
 
-    if (stage === 0) {
-        return;
-    }
+    if (stage === 0) return;
 
     if (stage === 1) {
         crackElement.innerHTML = getStageOneSVG();
@@ -869,10 +1035,9 @@ function showConcreteCrack(stage, animate = true) {
 }
 
 
-// CALCULATE STAGE FROM THE SHARED COUNTDOWN TARGET
+// CRACK STAGE FROM COUNTDOWN
 
 function updateConcreteCrack(dutchSeconds, initialLoad = false) {
-
     let desiredStage = 0;
 
     if (dutchSeconds <= 3 * 3600) {
@@ -889,19 +1054,185 @@ function updateConcreteCrack(dutchSeconds, initialLoad = false) {
 }
 
 
+// ==================================
+// 02:57 — ONE-MINUTE DEEP VIDEO
+// ==================================
+
+const deepVideo = document.getElementById("deepVideo");
+const deepText = document.getElementById("deepText");
+const videoCrack = document.getElementById("videoCrack");
+const threeHoursMessage = document.getElementById("threeHoursMessage");
+
+let deepVideoStarted = false;
+let deepVideoTimers = [];
+
+function clearDeepVideoTimers() {
+    deepVideoTimers.forEach(timer => clearTimeout(timer));
+    deepVideoTimers = [];
+}
+
+function videoWait(callback, milliseconds) {
+    const timer = setTimeout(callback, milliseconds);
+    deepVideoTimers.push(timer);
+}
+
+function showVideoText(text) {
+    deepText.className = "deep-text";
+    deepText.textContent = text;
+
+    void deepText.offsetWidth;
+
+    deepText.classList.add("enter");
+}
+
+function moveVideoTextRight(nextText, delay) {
+    videoWait(() => {
+        deepText.className = "deep-text exit-right";
+
+        videoWait(() => {
+            showVideoText(nextText);
+        }, 550);
+
+    }, delay);
+}
+
+function moveVideoTextLeft(nextText, delay) {
+    videoWait(() => {
+        deepText.className = "deep-text exit-left";
+
+        videoWait(() => {
+            showVideoText(nextText);
+        }, 300);
+
+    }, delay);
+}
+
+function finishDeepVideo() {
+    deepText.className = "deep-text exit-left";
+
+    videoWait(() => {
+        deepText.style.display = "none";
+
+        videoCrack.classList.add("show");
+
+        threeHoursMessage.classList.add("show");
+
+        for (let i = 0; i < 5; i++) {
+            setTimeout(launchBigFirework, i * 400);
+        }
+    }, 400);
+}
+
+function startDeepVideo() {
+    if (deepVideoStarted) return;
+
+    deepVideoStarted = true;
+    clearDeepVideoTimers();
+
+    deepVideo.classList.add("active");
+
+    deepText.style.display = "block";
+    deepText.className = "deep-text";
+    deepText.textContent = "";
+
+    videoCrack.classList.remove("show");
+    threeHoursMessage.classList.remove("show");
+
+    // 0–2 seconds: black screen
+
+    // 2 seconds: GO DEEP
+    videoWait(() => {
+        showVideoText("GO DEEP");
+    }, 2000);
+
+    // 6 seconds: MECH UP
+    moveVideoTextRight("MECH UP", 6000);
+
+    // 11 seconds: HERO X HERO
+    moveVideoTextRight("HERO X HERO", 11000);
+
+    // 16 seconds: UG
+    moveVideoTextRight("UG", 16000);
+
+    // 21 seconds: YEEPS
+    moveVideoTextRight("YEEPS", 21000);
+
+    // 26 seconds: IRONSTRIKE
+    moveVideoTextRight("IRONSTRIKE", 26000);
+
+    // Keep IRONSTRIKE visible for 5 seconds.
+    // Then move backwards quickly.
+
+    // 31 seconds: YEEPS
+    moveVideoTextLeft("YEEPS", 31000);
+
+    // 31.7 seconds: UG
+    moveVideoTextLeft("UG", 31700);
+
+    // 32.4 seconds: HERO X HERO
+    moveVideoTextLeft("HERO X HERO", 32400);
+
+    // 33.1 seconds: MECH UP
+    moveVideoTextLeft("MECH UP", 33100);
+
+    // 34 seconds: screen breaks again + announcement + fireworks
+    videoWait(() => {
+        finishDeepVideo();
+    }, 34000);
+
+    // Keep the final screen until the full minute is complete.
+    videoWait(() => {
+        deepVideo.classList.remove("active");
+        deepText.style.display = "block";
+        deepText.className = "deep-text";
+        deepText.textContent = "";
+        videoCrack.classList.remove("show");
+        threeHoursMessage.classList.remove("show");
+    }, 60000);
+}
+
+
+// TRIGGER VIDEO AT 02:57:00
+
+let previousDutchSecondsForVideo = null;
+
+function checkDeepVideoCountdown(dutchSeconds) {
+    const triggerTime = 2 * 3600 + 57 * 60;
+
+    if (
+        previousDutchSecondsForVideo !== null &&
+        previousDutchSecondsForVideo > triggerTime &&
+        dutchSeconds <= triggerTime &&
+        dutchSeconds > 0
+    ) {
+        // Replay the 3-hour crack animation.
+        showConcreteCrack(3, true, true);
+
+        // Start the video after the crack animation.
+        videoWait(() => {}, 0);
+
+        setTimeout(() => {
+            startDeepVideo();
+        }, 1800);
+    }
+
+    previousDutchSecondsForVideo = dutchSeconds;
+}
+
+
 // UPDATE ALL
 
 function updateAll(initialLoad = false) {
-
-    // DUTCH YEAR: GMT+1
     const dutch = getCountdown(1);
+
+    checkGongCountdown(dutch);
+    checkDeepVideoCountdown(dutch.totalSeconds);
 
     updateConcreteCrack(dutch.totalSeconds, initialLoad);
 
     displayCountdown("1", dutch.totalSeconds);
     handleDutchEvents(dutch);
 
-    // SLIME YEAR: GMT+3
     const slime = getCountdown(3);
 
     displayCountdown("3", slime.totalSeconds);
@@ -918,6 +1249,7 @@ music.volume = 0.5;
 const musicButton = document.getElementById("musicButton");
 
 musicButton.addEventListener("click", async () => {
+    unlockGongAudio();
 
     if (music.paused) {
         try {
@@ -1076,7 +1408,7 @@ function animateFireworks() {
 animateFireworks();
 
 
-// INITIAL LOAD: SHOW THE CURRENT STAGE WITHOUT REPLAYING ANIMATION
+// INITIAL LOAD
 
 updateAll(true);
 
