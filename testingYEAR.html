@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,11 @@
 <title>NEW YEAR COUNTDOWN - TESTING</title>
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 body {
     min-height: 100vh;
@@ -17,8 +20,13 @@ body {
     background-color: #c51e32;
     background-image:
         radial-gradient(circle, #ffffff 2px, transparent 3px),
-        repeating-linear-gradient(45deg, transparent 0px, transparent 35px,
-        rgba(255,255,255,0.12) 36px, rgba(255,255,255,0.12) 40px);
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(255,255,255,0.12) 36px,
+            rgba(255,255,255,0.12) 40px
+        );
     background-size: 65px 65px, 100% 100%;
 }
 
@@ -153,7 +161,9 @@ h1 {
     gap: 9px;
 }
 
-.time-unit { min-width: 65px; }
+.time-unit {
+    min-width: 65px;
+}
 
 .number {
     font-size: clamp(32px, 5vw, 55px);
@@ -181,7 +191,7 @@ h1 {
 .test-area {
     position: relative;
     z-index: 1;
-    width: min(700px, 92%);
+    width: min(850px, 92%);
     margin: 35px auto 65px;
     padding: 28px 22px;
     background: rgba(255,250,250,.97);
@@ -197,14 +207,6 @@ h1 {
     font-weight: 1000;
     letter-spacing: 2px;
     margin-bottom: 22px;
-}
-
-.test-subtitle {
-    color: #b71930;
-    font-size: 13px;
-    font-weight: 1000;
-    letter-spacing: 2px;
-    margin: 25px 0 14px;
 }
 
 .test-buttons {
@@ -233,7 +235,9 @@ h1 {
     background: #a9152b;
 }
 
-.test-button:active { transform: scale(.97); }
+.test-button:active {
+    transform: scale(.97);
+}
 
 #testStatus {
     color: #b71930;
@@ -263,221 +267,123 @@ footer {
     z-index: 10;
 }
 
-/* GIFT WRAPPING TEAR */
+/* CRACK OVERLAY */
 
-#giftTearLayer {
+#concreteCrack {
     position: fixed;
     inset: 0;
     z-index: 30;
     pointer-events: none;
+    display: none;
     overflow: hidden;
 }
 
-.giftTear {
-    position: absolute;
-    top: 28%;
-    width: min(34vw, 430px);
-    height: min(45vh, 360px);
-    opacity: 0;
-    background:
-        repeating-linear-gradient(45deg,
-            #c51e32 0 18px,
-            #ffffff 18px 36px);
-    filter: drop-shadow(0 10px 12px rgba(60,0,0,.3));
-}
-
-.giftTear.left {
-    left: 16%;
-    transform-origin: left center;
-}
-
-.giftTear.right {
-    right: 16%;
-    transform-origin: right center;
-}
-
-.giftTear.left.show {
-    opacity: 1;
-    animation: tearLeft 2.8s cubic-bezier(.2,.75,.25,1) forwards;
-}
-
-.giftTear.right.show {
-    opacity: 1;
-    animation: tearRight 2.8s cubic-bezier(.2,.75,.25,1) forwards;
-}
-
-.giftTear.left.stayed {
-    opacity: 1;
-    transform: translate(-115px,-35px) rotate(-24deg) scale(1.12);
-}
-
-.giftTear.right.stayed {
-    opacity: 1;
-    transform: translate(115px,-35px) rotate(24deg) scale(1.12);
-}
-
-@keyframes tearLeft {
-    0% { opacity: 0; transform: translateX(0) rotate(0) scale(.65); }
-    12% { opacity: 1; }
-    100% { opacity: 1; transform: translate(-115px,-35px) rotate(-24deg) scale(1.12); }
-}
-
-@keyframes tearRight {
-    0% { opacity: 0; transform: translateX(0) rotate(0) scale(.65); }
-    12% { opacity: 1; }
-    100% { opacity: 1; transform: translate(115px,-35px) rotate(24deg) scale(1.12); }
-}
-
-/* CONCRETE CRACK SYSTEM */
-
-#concreteCrack {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: min(46vw, 520px);
-    height: min(48vh, 420px);
-    z-index: 31;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(18px,-18px) scale(.92);
-    transform-origin: top right;
-    filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
-}
-
-#concreteCrack.show {
-    animation: crackAppear 1.35s cubic-bezier(.16,.75,.25,1) forwards;
-}
-
-#concreteCrack.stayed {
-    opacity: 1;
-    transform: translate(0,0) scale(1);
-}
-
 #concreteCrack svg {
-    display: block;
     width: 100%;
     height: 100%;
-    overflow: visible;
 }
 
-#concreteCrack .crack-shadow {
-    fill: none;
-    stroke: #111316;
-    stroke-width: 11;
-    stroke-linecap: round;
-    stroke-linejoin: bevel;
-}
-
-#concreteCrack .crack-edge {
-    fill: none;
-    stroke: #aeb4bc;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: bevel;
-    opacity: .78;
-}
-
-#concreteCrack .small-crack {
-    fill: none;
-    stroke: #171a1e;
-    stroke-width: 6;
-    stroke-linecap: round;
-    stroke-linejoin: bevel;
-}
-
-#concreteCrack .chip {
-    fill: #191c20;
-    stroke: #747b84;
+.crack-piece {
+    fill: rgba(15,15,15,.92);
+    stroke: #080808;
     stroke-width: 2;
-}
-
-@keyframes crackAppear {
-    0% {
-        opacity: 0;
-        transform: translate(18px,-18px) scale(.92);
-    }
-    65% {
-        opacity: 1;
-        transform: translate(-3px,2px) scale(1.015);
-    }
-    100% {
-        opacity: 1;
-        transform: translate(0,0) scale(1);
-    }
-}
-
-#concreteCrack.stage2,
-#concreteCrack.stage3 {
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    transform: none;
-    transform-origin: center;
-}
-
-#concreteCrack.stage2 svg,
-#concreteCrack.stage3 svg {
-    width: 100%;
-    height: 100%;
-}
-
-#concreteCrack.stage2 {
-    animation: spreadCrack 1.4s ease-out forwards;
-}
-
-@keyframes spreadCrack {
-    from {
-        opacity: .2;
-        filter: drop-shadow(0 0 0 rgba(0,0,0,0));
-    }
-    to {
-        opacity: 1;
-        filter: drop-shadow(0 8px 14px rgba(0,0,0,.65));
-    }
-}
-
-#concreteCrack.stage3 {
-    animation: screenShatter 1.8s ease forwards;
-}
-
-#concreteCrack.stage3 .break-away {
-    animation: glassDisappear 1.8s ease forwards;
-}
-
-#concreteCrack.stage3 .glass-piece {
     transform-box: fill-box;
     transform-origin: center;
-    animation: glassBreak 1.8s cubic-bezier(.55,.05,.8,.3) forwards;
 }
 
-@keyframes screenShatter {
-    0% { opacity: 1; }
-    100% { opacity: 1; }
+.crack-active .crack-piece {
+    animation: crackFly 1.7s ease-in forwards;
 }
 
-@keyframes glassDisappear {
-    0% { opacity: 1; }
-    100% { opacity: 0; }
-}
-
-@keyframes glassBreak {
+@keyframes crackFly {
     0% {
         transform: translate(0,0) rotate(0deg) scale(1);
         opacity: 1;
     }
     100% {
-        transform: translate(var(--move-x), var(--move-y))
-                   rotate(var(--rotation)) scale(.65);
+        transform: translate(var(--dx),var(--dy))
+                   rotate(var(--rot)) scale(.7);
         opacity: 0;
     }
 }
 
-#concreteCrack .bottom-left-piece {
-    fill: #191c20;
-    stroke: #aeb4bc;
-    stroke-width: 3;
-    stroke-linejoin: bevel;
-    filter: drop-shadow(0 5px 8px rgba(0,0,0,.7));
+/* DEEP SEQUENCE */
+
+#deepSequence {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+    color: white;
+}
+
+#deepWord {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(35px, 8vw, 100px);
+    font-weight: 1000;
+    letter-spacing: 5px;
+    text-shadow: 0 0 18px rgba(255,255,255,.35);
+    white-space: nowrap;
+}
+
+.deep-enter-left {
+    animation: deepEnterLeft .65s ease-out forwards;
+}
+
+.deep-exit-right {
+    animation: deepExitRight .65s ease-in forwards;
+}
+
+.deep-enter-right {
+    animation: deepEnterRight .4s ease-out forwards;
+}
+
+.deep-exit-left {
+    animation: deepExitLeft .4s ease-in forwards;
+}
+
+@keyframes deepEnterLeft {
+    from { transform: translateX(-130vw); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes deepExitRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(130vw); opacity: 0; }
+}
+
+@keyframes deepEnterRight {
+    from { transform: translateX(130vw); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes deepExitLeft {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-130vw); opacity: 0; }
+}
+
+#deepFinalMessage {
+    display: none;
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(35px, 8vw, 90px);
+    font-weight: 1000;
+    letter-spacing: 3px;
+    color: white;
+    text-shadow: 0 0 20px red, 0 0 35px rgba(255,0,0,.7);
+    animation: finalPop .7s ease-out both;
+}
+
+@keyframes finalPop {
+    from { transform: scale(.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
 
 @media(max-width: 650px) {
@@ -486,17 +392,20 @@ footer {
         max-width: 430px;
     }
 
-    header { padding-top: 45px; }
+    header {
+        padding-top: 45px;
+    }
 
-    .countdown-card { padding: 30px 10px; }
+    .countdown-card {
+        padding: 30px 10px;
+    }
 
-    .time-unit { min-width: 58px; }
+    .time-unit {
+        min-width: 58px;
+    }
 
-    .test-button { width: 100%; }
-
-    #concreteCrack:not(.stage2):not(.stage3) {
-        width: 68vw;
-        height: 34vh;
+    .test-button {
+        width: 100%;
     }
 }
 </style>
@@ -559,26 +468,24 @@ footer {
 </main>
 
 <section class="test-area">
-    <div class="test-title">FIREWORK TESTING</div>
+    <div class="test-title">EVENT TESTING</div>
 
     <div class="test-buttons">
-        <button class="test-button" id="hourTest">1 HOUR TEST</button>
-        <button class="test-button" id="newYearTest">NEW YEAR TEST</button>
-        <button class="test-button" id="tearTest">3:55:00 TEST</button>
-    </div>
+        <button class="test-button" id="hourTest">
+            1 HOUR TEST
+        </button>
 
-    <div class="test-subtitle">CONCRETE CRACK TESTING</div>
+        <button class="test-button" id="newYearTest">
+            NEW YEAR TEST
+        </button>
 
-    <div class="test-buttons">
-        <button class="test-button" id="crack1Test">3:45:00 CRACK TEST</button>
-        <button class="test-button" id="crack2Test">3:05:00 CRACK TEST</button>
-        <button class="test-button" id="crack3Test">3:00:00 CRACK TEST</button>
-    </div>
+        <button class="test-button" id="gongTest">
+            3:20 GONG TEST
+        </button>
 
-    <div class="test-subtitle">CLOCK SOUND TESTING</div>
-
-    <div class="test-buttons">
-        <button class="test-button" id="gongTest">3:20:00 GONG TEST</button>
+        <button class="test-button" id="deepTest">
+            2:57 DEEP SEQUENCE TEST
+        </button>
     </div>
 
     <div id="testStatus" aria-live="polite"></div>
@@ -591,18 +498,25 @@ footer {
 </footer>
 
 <canvas id="fireworks"></canvas>
-<div id="giftTearLayer"></div>
-<div id="concreteCrack" aria-hidden="true"></div>
+
+<div id="concreteCrack"></div>
+
+<div id="deepSequence">
+    <div id="deepWord"></div>
+    <div id="deepFinalMessage">3 HOURS LEFT!</div>
+</div>
 
 <script>
-
+// ====================================
 // CHRISTMAS DECORATIONS
+// ====================================
 
 const symbols = ["🎄", "🍬", "❄️", "🎁", "⭐", "🔔", "🎅", "🦌"];
 const decorations = document.getElementById("decorations");
 
 for (let i = 0; i < 45; i++) {
     const item = document.createElement("div");
+
     item.className = "decoration";
     item.textContent = symbols[i % symbols.length];
     item.style.left = Math.random() * 100 + "%";
@@ -610,20 +524,23 @@ for (let i = 0; i < 45; i++) {
     item.style.fontSize = (17 + Math.random() * 15) + "px";
     item.style.animationDelay = Math.random() * 4 + "s";
     item.style.animationDuration = (3 + Math.random() * 3) + "s";
+
     decorations.appendChild(item);
 }
 
 
+// ====================================
 // COUNTDOWN SYSTEM
+// ====================================
 
 function getCountdown(offset) {
     const now = Date.now();
     const localTime = new Date(now + offset * 3600000);
     const currentYear = localTime.getUTCFullYear();
 
-    const target = Date.UTC(
-        currentYear + 1, 0, 1, 0, 0, 0
-    ) - offset * 3600000;
+    const target =
+        Date.UTC(currentYear + 1, 0, 1, 0, 0, 0)
+        - offset * 3600000;
 
     const totalSeconds = Math.max(
         0,
@@ -631,7 +548,6 @@ function getCountdown(offset) {
     );
 
     return {
-        now,
         localYear: currentYear,
         totalSeconds
     };
@@ -653,10 +569,12 @@ function displayCountdown(prefix, totalSeconds) {
 }
 
 
-// BIG CLOCK / GONG SOUND AT 03:20:00
+// ====================================
+// GONG SOUND
+// ====================================
 
 let gongAudioContext = null;
-let previousDutchSeconds = null;
+let gongUnlocked = false;
 
 function unlockGongAudio() {
     const AudioContextClass =
@@ -669,127 +587,68 @@ function unlockGongAudio() {
     }
 
     if (gongAudioContext.state === "suspended") {
-        gongAudioContext.resume().catch(() => {});
+        gongAudioContext.resume();
     }
+
+    gongUnlocked = true;
 }
 
-function playGongSound() {
-    unlockGongAudio();
+function playGong() {
+    if (!gongAudioContext || !gongUnlocked) {
+        return;
+    }
 
-    if (!gongAudioContext) return;
+    if (gongAudioContext.state === "suspended") {
+        gongAudioContext.resume();
+    }
 
-    const audio = gongAudioContext;
-    const start = audio.currentTime + 0.05;
+    const context = gongAudioContext;
+    const now = context.currentTime;
 
-    // Deep resonant gong body
     const frequencies = [
-        { frequency: 110, gain: 0.65, duration: 5.5 },
-        { frequency: 164.8, gain: 0.35, duration: 4.8 },
-        { frequency: 220, gain: 0.22, duration: 4.2 },
-        { frequency: 329.6, gain: 0.12, duration: 3.5 }
+        110,
+        164.81,
+        220,
+        329.63,
+        440
     ];
 
-    frequencies.forEach((part) => {
-        const oscillator = audio.createOscillator();
-        const volume = audio.createGain();
+    frequencies.forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
 
         oscillator.type = "sine";
         oscillator.frequency.setValueAtTime(
-            part.frequency,
-            start
+            frequency,
+            now
         );
 
-        volume.gain.setValueAtTime(0.001, start);
-        volume.gain.linearRampToValueAtTime(
-            part.gain,
-            start + 0.04
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(
+            0.16 / (index + 1),
+            now + 0.04
         );
-        volume.gain.exponentialRampToValueAtTime(
+
+        gain.gain.exponentialRampToValueAtTime(
             0.001,
-            start + part.duration
+            now + 5.5
         );
 
-        oscillator.connect(volume);
-        volume.connect(audio.destination);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
 
-        oscillator.start(start);
-        oscillator.stop(start + part.duration + 0.1);
+        oscillator.start(now);
+        oscillator.stop(now + 5.6);
     });
-
-    // Metallic attack
-    const metallic = audio.createOscillator();
-    const metallicGain = audio.createGain();
-
-    metallic.type = "triangle";
-    metallic.frequency.setValueAtTime(880, start);
-    metallic.frequency.exponentialRampToValueAtTime(
-        420,
-        start + 1.8
-    );
-
-    metallicGain.gain.setValueAtTime(0.001, start);
-    metallicGain.gain.linearRampToValueAtTime(
-        0.18,
-        start + 0.025
-    );
-    metallicGain.gain.exponentialRampToValueAtTime(
-        0.001,
-        start + 2.5
-    );
-
-    metallic.connect(metallicGain);
-    metallicGain.connect(audio.destination);
-
-    metallic.start(start);
-    metallic.stop(start + 2.6);
-}
-
-function checkGongTime(dutch) {
-    const targetSeconds = 3 * 3600 + 20 * 60;
-    const storageKey = "newYearGongPlayed_" + dutch.localYear;
-
-    let alreadyPlayed = false;
-
-    try {
-        alreadyPlayed = localStorage.getItem(storageKey) === "true";
-    } catch (error) {}
-
-    if (
-        !alreadyPlayed &&
-        previousDutchSeconds !== null &&
-        previousDutchSeconds > targetSeconds &&
-        dutch.totalSeconds <= targetSeconds
-    ) {
-        playGongSound();
-
-        try {
-            localStorage.setItem(storageKey, "true");
-        } catch (error) {}
-    }
-
-    previousDutchSeconds = dutch.totalSeconds;
 }
 
 
-// UPDATE COUNTDOWNS
-
-function updateAll() {
-    const dutch = getCountdown(1);
-    const slime = getCountdown(3);
-
-    displayCountdown("1", dutch.totalSeconds);
-    displayCountdown("3", slime.totalSeconds);
-
-    checkGongTime(dutch);
-}
-
-updateAll();
-setInterval(updateAll, 1000);
-
-
-// CHRISTMAS MUSIC PLAYER
+// ====================================
+// MUSIC PLAYER
+// ====================================
 
 const music = new Audio("christma12132131s.mp4");
+
 music.loop = true;
 music.volume = 0.5;
 
@@ -816,7 +675,9 @@ music.addEventListener("ended", () => {
 });
 
 
+// ====================================
 // FIREWORK SYSTEM
+// ====================================
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
@@ -873,7 +734,8 @@ function explode(x, y, color, count, big) {
             : Math.random() * 3 + 0.5;
 
         particles.push({
-            x, y,
+            x,
+            y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             life: big ? 110 : 65,
@@ -885,15 +747,27 @@ function explode(x, y, color, count, big) {
 }
 
 function animateFireworks() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
 
     for (let i = rockets.length - 1; i >= 0; i--) {
         const rocket = rockets[i];
+
         rocket.y -= rocket.speed;
 
         ctx.fillStyle = rocket.color;
         ctx.beginPath();
-        ctx.arc(rocket.x, rocket.y, rocket.size, 0, Math.PI * 2);
+        ctx.arc(
+            rocket.x,
+            rocket.y,
+            rocket.size,
+            0,
+            Math.PI * 2
+        );
         ctx.fill();
 
         if (rocket.y <= rocket.targetY) {
@@ -946,338 +820,276 @@ function animateFireworks() {
 animateFireworks();
 
 
-// GIFT WRAPPING TEAR TEST
+// ====================================
+// CONCRETE CRACK ANIMATION
+// ====================================
 
-const GIFT_TEAR_STORAGE_KEY = "newYearGiftTearAt355";
+const concreteCrack = document.getElementById("concreteCrack");
 
-function showGiftTear(animate = true) {
-    const layer = document.getElementById("giftTearLayer");
+let currentCrackStage = 0;
 
-    if (!layer || layer.dataset.created === "true") return;
+function createCrackSVG() {
+    return `
+    <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
+        <g class="crack-piece" style="--dx:-180px;--dy:-220px;--rot:-35deg">
+            <path d="M0 0 L470 0 L440 160 L330 210 L270 340 L0 300 Z"/>
+        </g>
 
-    layer.dataset.created = "true";
+        <g class="crack-piece" style="--dx:190px;--dy:-200px;--rot:25deg">
+            <path d="M470 0 L1000 0 L1000 250 L800 280 L690 190 L440 160 Z"/>
+        </g>
 
-    const left = document.createElement("div");
-    const right = document.createElement("div");
+        <g class="crack-piece" style="--dx:-220px;--dy:160px;--rot:40deg">
+            <path d="M0 300 L270 340 L390 430 L320 700 L0 700 Z"/>
+        </g>
 
-    left.className = animate
-        ? "giftTear left show"
-        : "giftTear left stayed";
+        <g class="crack-piece" style="--dx:200px;--dy:190px;--rot:-30deg">
+            <path d="M270 340 L440 160 L690 190 L800 280 L1000 250 L1000 700 L320 700 L390 430 Z"/>
+        </g>
+    </svg>
+    `;
+}
 
-    right.className = animate
-        ? "giftTear right show"
-        : "giftTear right stayed";
+function showConcreteCrack(stage = 3, animate = true, force = false) {
+    if (stage === currentCrackStage && !force) {
+        return;
+    }
 
-    layer.appendChild(left);
-    layer.appendChild(right);
+    currentCrackStage = stage;
+
+    concreteCrack.innerHTML = createCrackSVG();
+    concreteCrack.style.display = "block";
+
+    concreteCrack.classList.remove("crack-active");
 
     if (animate) {
-        left.addEventListener("animationend", () => {
-            left.className = "giftTear left stayed";
-        }, { once: true });
-
-        right.addEventListener("animationend", () => {
-            right.className = "giftTear right stayed";
-        }, { once: true });
+        void concreteCrack.offsetWidth;
+        concreteCrack.classList.add("crack-active");
     }
-}
 
-try {
-    if (localStorage.getItem(GIFT_TEAR_STORAGE_KEY) === "true") {
-        showGiftTear(false);
-    }
-} catch (error) {}
-
-
-// CONCRETE CRACK SVGs
-
-const crackElement = document.getElementById("concreteCrack");
-
-function getStageOneSVG() {
-    return `
-    <svg viewBox="0 0 500 400" preserveAspectRatio="xMaxYMin meet">
-
-        <path class="chip"
-        d="M500 0 L500 128 L468 116 L449 137 L425 111 L399 124 L376 96 L349 112 L330 83 L309 99 L286 72 L268 90 L246 65 L224 80 L205 55 L184 69 L166 43 L145 57 L128 30 L108 44 L91 16 L76 28 L59 0 Z"
-        opacity=".48"/>
-
-        <path class="crack-shadow"
-        d="M500 42 L467 68 L450 101 L421 119 L404 153 L374 168 L356 205 L327 218 L309 250 L281 264 L267 300 L239 319 L220 357 L194 382"/>
-
-        <path class="crack-edge"
-        d="M500 37 L463 64 L446 97 L417 115 L400 149 L370 164 L352 201 L323 214 L305 246 L277 260 L263 296 L235 315 L216 353 L190 378"/>
-
-        <path class="small-crack"
-        d="M451 101 L420 88 L399 61 L370 48 L350 20"/>
-
-        <path class="crack-edge"
-        d="M448 96 L417 83 L396 56 L367 43"/>
-
-        <path class="small-crack"
-        d="M404 153 L430 174 L439 203 L466 224 L478 251"/>
-
-        <path class="crack-edge"
-        d="M409 157 L435 178 L444 207 L471 228"/>
-
-        <path class="small-crack"
-        d="M356 205 L326 190 L300 195 L278 178 L251 181"/>
-
-        <path class="crack-edge"
-        d="M351 200 L321 185 L295 190 L273 173"/>
-
-        <path class="small-crack"
-        d="M309 250 L333 276 L335 305 L356 328"/>
-
-        <path class="crack-edge"
-        d="M304 246 L328 272 L330 301"/>
-
-        <path class="small-crack"
-        d="M267 300 L238 286 L211 292 L187 278"/>
-
-        <path class="crack-edge"
-        d="M262 295 L233 281 L206 287"/>
-
-        <path class="small-crack"
-        d="M220 357 L244 373 L254 397"/>
-
-        <path class="crack-edge"
-        d="M215 352 L239 368"/>
-
-    </svg>`;
-}
-
-function getStageTwoSVG() {
-    return `
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-
-        <g class="crack-shadow">
-            <path d="M1600 20 L1480 100 L1390 190 L1280 230 L1190 330 L1070 370 L970 470 L850 500 L760 590 L640 620 L530 720 L400 770 L270 890"/>
-            <path d="M1390 190 L1320 100 L1200 65 L1100 0"/>
-            <path d="M1280 230 L1370 300 L1430 420 L1550 490"/>
-            <path d="M1190 330 L1070 270 L950 290 L850 230 L740 240"/>
-            <path d="M970 470 L1050 560 L1060 670 L1160 770"/>
-            <path d="M760 590 L650 520 L540 540 L430 470 L310 490"/>
-            <path d="M530 720 L640 790 L680 900"/>
-            <path d="M850 500 L790 400 L700 350 L620 260"/>
-            <path d="M400 770 L300 700 L180 730 L80 650"/>
-            <path d="M1480 100 L1530 30"/>
-            <path d="M1070 370 L1100 450 L1160 490"/>
-        </g>
-
-        <g class="crack-edge">
-            <path d="M1595 14 L1475 94 L1385 184 L1275 224 L1185 324 L1065 364 L965 464 L845 494 L755 584 L635 614 L525 714 L395 764 L265 884"/>
-            <path d="M1385 184 L1315 94 L1195 59 L1095 0"/>
-            <path d="M1275 224 L1365 294 L1425 414 L1545 484"/>
-            <path d="M1185 324 L1065 264 L945 284 L845 224 L735 234"/>
-            <path d="M965 464 L1045 554 L1055 664 L1155 764"/>
-            <path d="M755 584 L645 514 L535 534 L425 464 L305 484"/>
-            <path d="M525 714 L635 784 L675 894"/>
-            <path d="M845 494 L785 394 L695 344 L615 254"/>
-            <path d="M395 764 L295 694 L175 724 L75 644"/>
-        </g>
-
-        <g class="small-crack">
-            <path d="M1480 100 L1510 180 L1570 220"/>
-            <path d="M1320 100 L1290 40 L1240 0"/>
-            <path d="M1430 420 L1370 470 L1340 550"/>
-            <path d="M1070 270 L1040 180 L980 130"/>
-            <path d="M850 230 L820 150 L760 100"/>
-            <path d="M1060 670 L1000 730 L970 820"/>
-            <path d="M650 520 L590 450 L520 430"/>
-            <path d="M430 470 L370 390 L300 360"/>
-            <path d="M640 790 L580 840 L550 900"/>
-            <path d="M300 700 L230 640 L160 620"/>
-            <path d="M180 730 L130 790 L80 820"/>
-        </g>
-
-    </svg>`;
-}
-
-function getStageThreeSVG() {
-    return `
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-
-        <g class="break-away">
-
-            <g class="glass-piece"
-               style="--move-x:-220px;--move-y:-300px;--rotation:-35deg">
-                <path class="chip" d="M1600 0 L1400 0 L1470 100 L1600 180 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:300px;--move-y:-250px;--rotation:45deg">
-                <path class="chip" d="M1600 180 L1470 100 L1390 190 L1500 300 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:350px;--move-y:180px;--rotation:65deg">
-                <path class="chip" d="M1600 180 L1500 300 L1600 430 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:200px;--move-y:350px;--rotation:90deg">
-                <path class="chip" d="M1500 300 L1390 190 L1280 230 L1370 420 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-300px;--move-y:250px;--rotation:-60deg">
-                <path class="chip" d="M1280 230 L1190 330 L1070 370 L1170 490 L1370 420 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-250px;--move-y:-300px;--rotation:40deg">
-                <path class="chip" d="M1390 190 L1320 100 L1200 65 L1190 330 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:100px;--move-y:350px;--rotation:70deg">
-                <path class="chip" d="M1170 490 L1070 370 L970 470 L1060 670 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-350px;--move-y:150px;--rotation:-45deg">
-                <path class="chip" d="M970 470 L850 500 L760 590 L900 680 L1060 670 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-250px;--move-y:-350px;--rotation:35deg">
-                <path class="chip" d="M850 500 L970 470 L850 230 L740 240 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-400px;--move-y:300px;--rotation:-70deg">
-                <path class="chip" d="M760 590 L640 620 L530 720 L680 790 L900 680 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-300px;--move-y:250px;--rotation:50deg">
-                <path class="chip" d="M530 720 L400 770 L270 890 L500 900 L680 790 Z"/>
-            </g>
-
-            <g class="glass-piece"
-               style="--move-x:-350px;--move-y:-250px;--rotation:-50deg">
-                <path class="chip" d="M640 620 L530 540 L430 470 L310 490 L400 770 L530 720 Z"/>
-            </g>
-
-        </g>
-
-        <path class="bottom-left-piece"
-        d="M0 900 L0 790 L45 815 L75 785 L105 830 L145 820 L175 900 Z"/>
-
-    </svg>`;
+    setTimeout(() => {
+        concreteCrack.style.display = "none";
+    }, 1900);
 }
 
 
-// TEST CRACK STAGES
+// ====================================
+// DEEP SEQUENCE
+// ====================================
 
-function showTestCrack(stage) {
-    crackElement.className = "";
-    crackElement.innerHTML = "";
+const deepSequence = document.getElementById("deepSequence");
+const deepWord = document.getElementById("deepWord");
+const deepFinalMessage = document.getElementById("deepFinalMessage");
 
-    if (stage === 1) {
-        crackElement.innerHTML = getStageOneSVG();
-        crackElement.className = "show";
+let deepSequenceRunning = false;
+let deepSequenceTimers = [];
 
-        crackElement.addEventListener("animationend", () => {
-            if (crackElement.classList.contains("show")) {
-                crackElement.className = "stayed";
-            }
-        }, { once: true });
-    }
+function clearDeepTimers() {
+    deepSequenceTimers.forEach(timer => clearTimeout(timer));
+    deepSequenceTimers = [];
+}
 
-    if (stage === 2) {
-        crackElement.innerHTML = getStageTwoSVG();
-        crackElement.className = "stage2";
-    }
+function deepDelay(callback, delay) {
+    const timer = setTimeout(callback, delay);
+    deepSequenceTimers.push(timer);
+}
 
-    if (stage === 3) {
-        crackElement.innerHTML = getStageThreeSVG();
-        crackElement.className = "stage3";
+function setDeepWord(word, enterClass) {
+    deepWord.className = "";
+    deepWord.textContent = word;
+
+    void deepWord.offsetWidth;
+
+    deepWord.classList.add(enterClass);
+}
+
+function moveToNextWord(nextWord) {
+    deepWord.className = "deep-exit-right";
+
+    deepDelay(() => {
+        setDeepWord(nextWord, "deep-enter-left");
+    }, 650);
+}
+
+function moveToPreviousWord(previousWord) {
+    deepWord.className = "deep-exit-left";
+
+    deepDelay(() => {
+        setDeepWord(previousWord, "deep-enter-right");
+    }, 400);
+}
+
+function finishDeepSequence() {
+    deepWord.style.display = "none";
+
+    // Keep the background transparent so the crack and fireworks
+    // can be seen behind the final announcement.
+    deepSequence.style.background = "rgba(0,0,0,0.12)";
+
+    // Replay the crack animation.
+    showConcreteCrack(3, true, true);
+
+    deepFinalMessage.style.display = "block";
+
+    // Five large fireworks.
+    for (let i = 0; i < 5; i++) {
+        deepDelay(() => {
+            launchBigFirework();
+        }, i * 400);
     }
 }
 
+function startDeepSequence() {
+    if (deepSequenceRunning) return;
 
-// TEST STATUS
+    deepSequenceRunning = true;
+    clearDeepTimers();
+
+    deepSequence.style.display = "flex";
+    deepSequence.style.background = "#000";
+
+    deepWord.style.display = "block";
+    deepWord.className = "";
+    deepWord.textContent = "";
+
+    deepFinalMessage.style.display = "none";
+
+    // Replay the stage-three crack first.
+    showConcreteCrack(3, true, true);
+
+    // Start the black-screen sequence after the crack animation.
+    deepDelay(() => {
+        concreteCrack.style.display = "none";
+
+        deepSequence.style.background = "#000";
+
+        // 2 seconds after the black screen appears.
+        deepDelay(() => {
+            setDeepWord("GO DEEP", "deep-enter-left");
+        }, 2000);
+
+        // 4 seconds later.
+        deepDelay(() => {
+            moveToNextWord("MECH UP");
+        }, 6000);
+
+        // 5 seconds later.
+        deepDelay(() => {
+            moveToNextWord("HERO X HERO");
+        }, 11000);
+
+        // 5 seconds later.
+        deepDelay(() => {
+            moveToNextWord("UG");
+        }, 16000);
+
+        // 5 seconds later.
+        deepDelay(() => {
+            moveToNextWord("YEEPS");
+        }, 21000);
+
+        // 5 seconds later.
+        deepDelay(() => {
+            moveToNextWord("IRONSTRIKE");
+        }, 26000);
+
+        // IRONSTRIKE stays for 5 seconds.
+        // Then the reverse sequence begins.
+        deepDelay(() => {
+            deepWord.className = "deep-exit-right";
+
+            deepDelay(() => {
+                setDeepWord("YEEPS", "deep-enter-right");
+            }, 400);
+        }, 31000);
+
+        // Quickly move back through the words.
+        deepDelay(() => {
+            moveToPreviousWord("UG");
+        }, 31400);
+
+        deepDelay(() => {
+            moveToPreviousWord("HERO X HERO");
+        }, 31800);
+
+        deepDelay(() => {
+            moveToPreviousWord("MECH UP");
+        }, 32200);
+
+        // Crack again and show the final announcement.
+        deepDelay(() => {
+            deepWord.className = "deep-exit-left";
+
+            deepDelay(() => {
+                finishDeepSequence();
+            }, 400);
+        }, 32600);
+
+        // End after exactly 60 seconds from the black-screen start.
+        deepDelay(() => {
+            deepSequence.style.display = "none";
+            deepSequence.style.background = "#000";
+            deepFinalMessage.style.display = "none";
+            deepWord.style.display = "block";
+            deepSequenceRunning = false;
+        }, 60000);
+
+    }, 1900);
+}
+
+
+// ====================================
+// AUTOMATIC COUNTDOWN EVENTS
+// ====================================
+
+let previousDutchSeconds = null;
+let gongPlayed = false;
+let deepSequencePlayed = false;
+
+function updateAll() {
+    const dutch = getCountdown(1);
+    const slime = getCountdown(3);
+
+    displayCountdown("1", dutch.totalSeconds);
+    displayCountdown("3", slime.totalSeconds);
+
+    const seconds = dutch.totalSeconds;
+
+    if (previousDutchSeconds !== null && seconds > 0) {
+
+        // 3 HOURS 20 MINUTES: GONG
+        if (
+            previousDutchSeconds > 12000 &&
+            seconds <= 12000 &&
+            !gongPlayed
+        ) {
+            gongPlayed = true;
+            playGong();
+        }
+
+        // 2 HOURS 57 MINUTES: CRACK + DEEP SEQUENCE
+        if (
+            previousDutchSeconds > 10620 &&
+            seconds <= 10620 &&
+            !deepSequencePlayed
+        ) {
+            deepSequencePlayed = true;
+            startDeepSequence();
+        }
+    }
+
+    previousDutchSeconds = seconds;
+}
+
+updateAll();
+setInterval(updateAll, 1000);
+
+
+// ====================================
+// TEST BUTTONS
+// ====================================
 
 const testStatus = document.getElementById("testStatus");
-
-function setTestStatus(message) {
-    testStatus.textContent = message;
-}
-
-
-// FIREWORK TESTS
-
-document.getElementById("hourTest").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: 1 HOUR LEFT");
-    showTestAnnouncement("1 HOUR LEFT");
-
-    for (let i = 0; i < 5; i++) {
-        setTimeout(launchBigFirework, i * 400);
-    }
-});
-
-document.getElementById("newYearTest").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: HAPPY NEW YEAR!");
-    showTestAnnouncement("HAPPY NEW YEAR!");
-
-    for (let i = 0; i < 25; i++) {
-        setTimeout(launchBigFirework, i * 180);
-    }
-
-    for (let i = 0; i < 100; i++) {
-        setTimeout(launchSmallFirework, i * 35);
-    }
-});
-
-
-// GIFT TEAR TEST
-
-document.getElementById("tearTest").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: GIFT WRAPPING TEAR AT 03:55:00");
-
-    try {
-        localStorage.setItem(GIFT_TEAR_STORAGE_KEY, "true");
-    } catch (error) {}
-
-    showGiftTear(true);
-});
-
-
-// CRACK TEST BUTTONS
-
-document.getElementById("crack1Test").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: FIRST CRACK AT 03:45:00");
-    showTestCrack(1);
-});
-
-document.getElementById("crack2Test").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: CRACKS SPREAD AT 03:05:00");
-    showTestCrack(2);
-});
-
-document.getElementById("crack3Test").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: SCREEN SHATTER AT 03:00:00");
-    showTestCrack(3);
-});
-
-
-// GONG SOUND TEST BUTTON
-
-document.getElementById("gongTest").addEventListener("click", () => {
-    unlockGongAudio();
-    setTestStatus("TESTING: BIG CLOCK / GONG SOUND");
-    playGongSound();
-});
-
-
-// ANNOUNCEMENT
 
 function showTestAnnouncement(message) {
     let announcement = document.getElementById("testAnnouncement");
@@ -1312,7 +1124,58 @@ function showTestAnnouncement(message) {
     announcement.textContent = message;
 }
 
+
+// 1 HOUR TEST
+
+document.getElementById("hourTest").addEventListener("click", () => {
+    testStatus.textContent = "TESTING: 1 HOUR LEFT";
+
+    showTestAnnouncement("1 HOUR LEFT");
+
+    for (let i = 0; i < 5; i++) {
+        setTimeout(launchBigFirework, i * 400);
+    }
+});
+
+
+// NEW YEAR TEST
+
+document.getElementById("newYearTest").addEventListener("click", () => {
+    testStatus.textContent = "TESTING: HAPPY NEW YEAR!";
+
+    showTestAnnouncement("HAPPY NEW YEAR!");
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(launchBigFirework, i * 180);
+    }
+
+    for (let i = 0; i < 100; i++) {
+        setTimeout(launchSmallFirework, i * 35);
+    }
+});
+
+
+// 3:20 GONG TEST
+
+document.getElementById("gongTest").addEventListener("click", () => {
+    unlockGongAudio();
+
+    testStatus.textContent = "TESTING: 3:20 GONG";
+
+    playGong();
+});
+
+
+// 2:57 DEEP SEQUENCE TEST
+
+document.getElementById("deepTest").addEventListener("click", () => {
+    testStatus.textContent = "TESTING: 2:57 DEEP SEQUENCE";
+
+    startDeepSequence();
+});
+
 </script>
+
 </body>
 </html>
 
