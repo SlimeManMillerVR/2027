@@ -200,8 +200,6 @@ h1 {
     color: #d5a0a0;
 }
 
-/* FOOTER */
-
 footer {
     position: relative;
     z-index: 1;
@@ -210,6 +208,17 @@ footer {
     font-size: 12px;
     color: #ffe3e3;
     letter-spacing: 2px;
+}
+
+/* FIREWORK CANVAS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
 }
 
 /* MOBILE */
@@ -263,7 +272,38 @@ footer {
 
 <main class="countdowns">
 
-    <!-- SLIME YEAR -->
+    <!-- DUCK YEAR - GMT+3 -->
+
+    <section class="countdown-card">
+
+        <div class="timezone">DUCK YEAR</div>
+
+        <div class="timer">
+
+            <div class="time-unit">
+                <div class="number" id="h3">00</div>
+                <div class="unit-label">HOURS</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="m3">00</div>
+                <div class="unit-label">MINUTES</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="s3">00</div>
+                <div class="unit-label">SECONDS</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SLIME YEAR - GMT+1 -->
 
     <section class="countdown-card">
 
@@ -294,37 +334,6 @@ footer {
 
     </section>
 
-    <!-- DUCK YEAR -->
-
-    <section class="countdown-card">
-
-        <div class="timezone">DUCKT YEAR</div>
-
-        <div class="timer">
-
-            <div class="time-unit">
-                <div class="number" id="h3">00</div>
-                <div class="unit-label">HOURS</div>
-            </div>
-
-            <div class="colon">:</div>
-
-            <div class="time-unit">
-                <div class="number" id="m3">00</div>
-                <div class="unit-label">MINUTES</div>
-            </div>
-
-            <div class="colon">:</div>
-
-            <div class="time-unit">
-                <div class="number" id="s3">00</div>
-                <div class="unit-label">SECONDS</div>
-            </div>
-
-        </div>
-
-    </section>
-
 </main>
 
 <footer>
@@ -333,9 +342,13 @@ footer {
     MADE FOR THE NEW YEAR CELEBRATION
 </footer>
 
+<canvas id="fireworks"></canvas>
+
 <script>
 
+// ====================================
 // CHRISTMAS DECORATIONS
+// ====================================
 
 const symbols = [
     "🎄",
@@ -373,7 +386,9 @@ for (let i = 0; i < 45; i++) {
 }
 
 
+// ====================================
 // COUNTDOWN SYSTEM
+// ====================================
 
 function updateCountdown(offset, prefix) {
 
@@ -416,8 +431,11 @@ function updateCountdown(offset, prefix) {
 
 function updateAll() {
 
-    updateCountdown(1, "1");
+    // DUCK YEAR: GMT+3
     updateCountdown(3, "3");
+
+    // SLIME YEAR: GMT+1
+    updateCountdown(1, "1");
 
 }
 
@@ -426,8 +444,9 @@ updateAll();
 setInterval(updateAll, 1000);
 
 
-// MUSIC PLAYER
-// Audio only - no video displayed
+// ====================================
+// CHRISTMAS MUSIC PLAYER
+// ====================================
 
 const music = new Audio("christma12132131s.mp4");
 
@@ -465,6 +484,273 @@ musicButton.addEventListener("click", async () => {
 music.addEventListener("ended", () => {
     musicButton.textContent = "🔔 MUSIC: OFF";
 });
+
+
+// ====================================
+// FIREWORK SYSTEM
+// ====================================
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+let rockets = [];
+
+
+// LAUNCH ROCKET
+
+function launchFirework() {
+
+    rockets.push({
+
+        x: Math.random() * window.innerWidth,
+
+        y: window.innerHeight,
+
+        targetY:
+            Math.random() * window.innerHeight * 0.4 + 50,
+
+        speed: 7 + Math.random() * 3,
+
+        color:
+            `hsl(${Math.random() * 360},100%,60%)`
+
+    });
+
+}
+
+
+// EXPLOSION
+
+function explode(x, y, color) {
+
+    for (let i = 0; i < 90; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 100,
+
+            maxLife: 100,
+
+            color: color
+
+        });
+
+    }
+
+}
+
+
+// ANIMATION
+
+function animateFireworks() {
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    // Rockets
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+
+        const rocket = rockets[i];
+
+        rocket.y -= rocket.speed;
+
+        ctx.fillStyle = rocket.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            rocket.x,
+            rocket.y,
+            3,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        // Explosion
+
+        if (rocket.y <= rocket.targetY) {
+
+            explode(
+                rocket.x,
+                rocket.y,
+                rocket.color
+            );
+
+            rockets.splice(i, 1);
+
+        }
+
+    }
+
+
+    // Explosion particles
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+
+        const particle = particles[i];
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += 0.035;
+
+        particle.vx *= 0.99;
+
+        particle.life--;
+
+        ctx.globalAlpha =
+            particle.life / particle.maxLife;
+
+        ctx.fillStyle = particle.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            2.5,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        if (particle.life <= 0) {
+
+            particles.splice(i, 1);
+
+        }
+
+    }
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+animateFireworks();
+
+
+// ====================================
+// HOURLY FIREWORKS
+// ====================================
+
+let lastGMT1Hour = "";
+let lastGMT3Hour = "";
+
+function checkHourlyFireworks() {
+
+    const now = Date.now();
+
+    // GMT+1
+
+    const time1 = new Date(
+        now + 1 * 3600000
+    );
+
+    // GMT+3
+
+    const time3 = new Date(
+        now + 3 * 3600000
+    );
+
+
+    const key1 =
+        time1.getUTCFullYear() + "-" +
+        time1.getUTCMonth() + "-" +
+        time1.getUTCDate() + "-" +
+        time1.getUTCHours();
+
+
+    const key3 =
+        time3.getUTCFullYear() + "-" +
+        time3.getUTCMonth() + "-" +
+        time3.getUTCDate() + "-" +
+        time3.getUTCHours();
+
+
+    // GMT+1 NEW HOUR
+
+    if (
+        time1.getUTCMinutes() === 0 &&
+        time1.getUTCSeconds() === 0 &&
+        key1 !== lastGMT1Hour
+    ) {
+
+        lastGMT1Hour = key1;
+
+        for (let i = 0; i < 5; i++) {
+
+            setTimeout(
+                launchFirework,
+                i * 400
+            );
+
+        }
+
+    }
+
+
+    // GMT+3 NEW HOUR
+
+    if (
+        time3.getUTCMinutes() === 0 &&
+        time3.getUTCSeconds() === 0 &&
+        key3 !== lastGMT3Hour
+    ) {
+
+        lastGMT3Hour = key3;
+
+        for (let i = 0; i < 5; i++) {
+
+            setTimeout(
+                launchFirework,
+                i * 400
+            );
+
+        }
+
+    }
+
+}
+
+setInterval(checkHourlyFireworks, 250);
 
 </script>
 
