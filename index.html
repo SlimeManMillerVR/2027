@@ -17,17 +17,12 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: white;
     overflow-x: hidden;
-    background-color: #c51e32;
+    background-color: #292b2f;
     background-image:
-        radial-gradient(circle, #ffffff 2px, transparent 3px),
-        repeating-linear-gradient(
-            45deg,
-            transparent 0px,
-            transparent 35px,
-            rgba(255,255,255,0.12) 36px,
-            rgba(255,255,255,0.12) 40px
-        );
-    background-size: 65px 65px, 100% 100%;
+        radial-gradient(ellipse at 18% 12%, rgba(255,255,255,0.075), transparent 42%),
+        radial-gradient(ellipse at 82% 78%, rgba(0,0,0,0.22), transparent 48%),
+        linear-gradient(135deg, #34373c 0%, #292c31 48%, #22252a 100%);
+    background-attachment: fixed;
 }
 
 .decorations {
@@ -61,7 +56,7 @@ header {
     font-size: 13px;
     letter-spacing: 5px;
     font-weight: bold;
-    color: #ffe7e7;
+    color: #d4d7dc;
     margin-bottom: 17px;
 }
 
@@ -69,7 +64,7 @@ h1 {
     font-size: clamp(35px, 7vw, 76px);
     font-weight: 1000;
     letter-spacing: 3px;
-    text-shadow: 4px 5px 0px #8b1021;
+    text-shadow: 4px 5px 0px #17191c;
 }
 
 .header-line {
@@ -82,7 +77,7 @@ h1 {
 
 .description {
     font-size: 15px;
-    color: #ffe6e6;
+    color: #c7cbd1;
     letter-spacing: 1px;
 }
 
@@ -90,9 +85,9 @@ h1 {
     display: block;
     margin: 20px auto 0;
     padding: 13px 28px;
-    background: white;
-    color: #b71930;
-    border: 3px solid #b71930;
+    background: #e2e4e7;
+    color: #292c31;
+    border: 3px solid #555b63;
     border-radius: 30px;
     font-weight: bold;
     font-size: 13px;
@@ -104,7 +99,7 @@ h1 {
 
 #musicButton:hover {
     transform: scale(1.06);
-    background: #ffe5e5;
+    background: #ffffff;
 }
 
 .countdowns {
@@ -212,7 +207,7 @@ footer {
     text-align: center;
     padding: 20px;
     font-size: 12px;
-    color: #ffe3e3;
+    color: #c5c9cf;
     letter-spacing: 2px;
 }
 
@@ -225,83 +220,72 @@ footer {
     z-index: 10;
 }
 
-/* PERMANENT GIFT WRAPPING TEAR */
-
-#giftTearLayer {
+/* CONCRETE CRACK — APPEARS AT 03:45:00 */
+#concreteCrack {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    width: min(46vw, 520px);
+    height: min(48vh, 420px);
     z-index: 30;
     pointer-events: none;
-    overflow: hidden;
-}
-
-.giftTear {
-    position: absolute;
-    top: 28%;
-    width: min(34vw, 430px);
-    height: min(45vh, 360px);
     opacity: 0;
-    background:
-        repeating-linear-gradient(
-            45deg,
-            #c51e32 0 18px,
-            #ffffff 18px 36px
-        );
-    filter: drop-shadow(0 10px 12px rgba(60,0,0,.3));
+    transform: translate(18px, -18px) scale(.92);
+    transform-origin: top right;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
 }
 
-.giftTear.left {
-    left: 16%;
-    transform-origin: left center;
+#concreteCrack.show {
+    animation: crackAppear 1.35s cubic-bezier(.16,.75,.25,1) forwards;
 }
 
-.giftTear.right {
-    right: 16%;
-    transform-origin: right center;
-}
-
-.giftTear.left.show {
+#concreteCrack.stayed {
     opacity: 1;
-    animation: tearLeft 2.8s cubic-bezier(.2,.75,.25,1) forwards;
+    transform: translate(0,0) scale(1);
 }
 
-.giftTear.right.show {
-    opacity: 1;
-    animation: tearRight 2.8s cubic-bezier(.2,.75,.25,1) forwards;
+#concreteCrack svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.giftTear.left.stayed {
-    opacity: 1;
-    transform: translate(-115px,-35px) rotate(-24deg) scale(1.12);
+#concreteCrack .crack-shadow {
+    fill: none;
+    stroke: #111316;
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: bevel;
 }
 
-.giftTear.right.stayed {
-    opacity: 1;
-    transform: translate(115px,-35px) rotate(24deg) scale(1.12);
+#concreteCrack .crack-edge {
+    fill: none;
+    stroke: #aeb4bc;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: bevel;
+    opacity: .78;
 }
 
-@keyframes tearLeft {
-    0% {
-        opacity: 0;
-        transform: translateX(0) rotate(0) scale(.65);
-    }
-    12% { opacity: 1; }
-    100% {
-        opacity: 1;
-        transform: translate(-115px,-35px) rotate(-24deg) scale(1.12);
-    }
+#concreteCrack .small-crack {
+    fill: none;
+    stroke: #171a1e;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: bevel;
 }
 
-@keyframes tearRight {
-    0% {
-        opacity: 0;
-        transform: translateX(0) rotate(0) scale(.65);
-    }
-    12% { opacity: 1; }
-    100% {
-        opacity: 1;
-        transform: translate(115px,-35px) rotate(24deg) scale(1.12);
-    }
+#concreteCrack .chip {
+    fill: #191c20;
+    stroke: #747b84;
+    stroke-width: 2;
+}
+
+@keyframes crackAppear {
+    0% { opacity: 0; transform: translate(18px,-18px) scale(.92); }
+    65% { opacity: 1; transform: translate(-3px,2px) scale(1.015); }
+    100% { opacity: 1; transform: translate(0,0) scale(1); }
 }
 
 @media(max-width: 650px) {
@@ -322,14 +306,10 @@ footer {
         min-width: 58px;
     }
 
-    .giftTear {
-        width: 45vw;
-        height: 32vh;
-        top: 35%;
+    #concreteCrack {
+        width: 68vw;
+        height: 34vh;
     }
-
-    .giftTear.left { left: 3%; }
-    .giftTear.right { right: 3%; }
 }
 </style>
 </head>
@@ -420,7 +400,7 @@ footer {
 </footer>
 
 <canvas id="fireworks"></canvas>
-<div id="giftTearLayer"></div>
+<div id="concreteCrack" aria-hidden="true"></div>
 
 <script>
 
@@ -546,48 +526,60 @@ function handleDutchEvents(dutch) {
 }
 
 
-// GIFT TEAR EVENT AT 03:55:00
+// CONCRETE CRACK EVENT AT 03:45:00
 
-const GIFT_TEAR_STORAGE_KEY = "newYearGiftTearAt355";
-let giftTearAlreadyChecked = false;
+const CONCRETE_CRACK_STORAGE_KEY = "newYearConcreteCrackAt345";
+let concreteCrackAlreadyChecked = false;
 
-function showGiftTear(animate = true) {
-    const layer = document.getElementById("giftTearLayer");
+function showConcreteCrack(animate = true) {
+    const crack = document.getElementById("concreteCrack");
+    if (!crack || crack.dataset.created === "true") return;
 
-    if (!layer || layer.dataset.created === "true") return;
+    crack.dataset.created = "true";
 
-    layer.dataset.created = "true";
+    crack.innerHTML = `
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMaxYMin meet">
+            <path class="chip" d="M500 0 L500 128 L468 116 L449 137 L425 111 L399 124 L376 96 L349 112 L330 83 L309 99 L286 72 L268 90 L246 65 L224 80 L205 55 L184 69 L166 43 L145 57 L128 30 L108 44 L91 16 L76 28 L59 0 Z" opacity=".48"/>
 
-    const left = document.createElement("div");
-    const right = document.createElement("div");
+            <path class="crack-shadow" d="M500 42 L467 68 L450 101 L421 119 L404 153 L374 168 L356 205 L327 218 L309 250 L281 264 L267 300 L239 319 L220 357 L194 382"/>
 
-    left.className = animate
-        ? "giftTear left show"
-        : "giftTear left stayed";
+            <path class="crack-edge" d="M500 37 L463 64 L446 97 L417 115 L400 149 L370 164 L352 201 L323 214 L305 246 L277 260 L263 296 L235 315 L216 353 L190 378"/>
 
-    right.className = animate
-        ? "giftTear right show"
-        : "giftTear right stayed";
+            <path class="small-crack" d="M451 101 L420 88 L399 61 L370 48 L350 20"/>
+            <path class="crack-edge" d="M448 96 L417 83 L396 56 L367 43"/>
 
-    layer.appendChild(left);
-    layer.appendChild(right);
+            <path class="small-crack" d="M404 153 L430 174 L439 203 L466 224 L478 251"/>
+            <path class="crack-edge" d="M409 157 L435 178 L444 207 L471 228"/>
+
+            <path class="small-crack" d="M356 205 L326 190 L300 195 L278 178 L251 181"/>
+            <path class="crack-edge" d="M351 200 L321 185 L295 190 L273 173"/>
+
+            <path class="small-crack" d="M309 250 L333 276 L335 305 L356 328"/>
+            <path class="crack-edge" d="M304 246 L328 272 L330 301"/>
+
+            <path class="small-crack" d="M267 300 L238 286 L211 292 L187 278"/>
+            <path class="crack-edge" d="M262 295 L233 281 L206 287"/>
+
+            <path class="small-crack" d="M220 357 L244 373 L254 397"/>
+            <path class="crack-edge" d="M215 352 L239 368"/>
+        </svg>
+    `;
+
+    crack.className = animate ? "show" : "stayed";
 
     if (animate) {
-        left.addEventListener("animationend", () => {
-            left.className = "giftTear left stayed";
-        }, { once: true });
-
-        right.addEventListener("animationend", () => {
-            right.className = "giftTear right stayed";
+        crack.addEventListener("animationend", () => {
+            crack.className = "stayed";
         }, { once: true });
     }
 }
 
-// Restore the torn wrapping after a page refresh.
+// Restore the crack after refresh.
+
 try {
-    if (localStorage.getItem(GIFT_TEAR_STORAGE_KEY) === "true") {
-        showGiftTear(false);
-        giftTearAlreadyChecked = true;
+    if (localStorage.getItem(CONCRETE_CRACK_STORAGE_KEY) === "true") {
+        showConcreteCrack(false);
+        concreteCrackAlreadyChecked = true;
     }
 } catch (error) {}
 
@@ -596,18 +588,18 @@ function updateAll() {
     // DUTCH YEAR: GMT+1
     const dutch = getCountdown(1);
 
-    // 03:55:00 remaining — NOT 04:00:00.
+    // At 03:45:00 remaining, a concrete crack appears in the top-right.
     if (
-        dutch.totalSeconds <= (3 * 3600 + 55 * 60) &&
-        !giftTearAlreadyChecked
+        dutch.totalSeconds <= (3 * 3600 + 45 * 60) &&
+        !concreteCrackAlreadyChecked
     ) {
-        giftTearAlreadyChecked = true;
+        concreteCrackAlreadyChecked = true;
 
         try {
-            localStorage.setItem(GIFT_TEAR_STORAGE_KEY, "true");
+            localStorage.setItem(CONCRETE_CRACK_STORAGE_KEY, "true");
         } catch (error) {}
 
-        showGiftTear(true);
+        showConcreteCrack(true);
     }
 
     displayCountdown("1", dutch.totalSeconds);
@@ -791,5 +783,3 @@ setInterval(updateAll, 1000);
 
 </body>
 </html>
-
-
