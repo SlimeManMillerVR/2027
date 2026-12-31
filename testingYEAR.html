@@ -130,6 +130,56 @@ footer {
     pointer-events: none; z-index: 10;
 }
 
+/* PERMANENT GIFT WRAPPING TEAR */
+#giftTearLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    overflow: hidden;
+}
+.giftTear {
+    position: absolute;
+    top: 28%;
+    width: min(34vw, 430px);
+    height: min(45vh, 360px);
+    opacity: 0;
+    background:
+        repeating-linear-gradient(45deg,
+            #c51e32 0 18px,
+            #ffffff 18px 36px);
+    filter: drop-shadow(0 10px 12px rgba(60,0,0,.3));
+}
+.giftTear.left { left: 16%; transform-origin: left center; }
+.giftTear.right { right: 16%; transform-origin: right center; }
+
+.giftTear.left.show {
+    opacity: 1;
+    animation: tearLeft 2.8s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.giftTear.right.show {
+    opacity: 1;
+    animation: tearRight 2.8s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.giftTear.left.stayed {
+    opacity: 1;
+    transform: translate(-115px,-35px) rotate(-24deg) scale(1.12);
+}
+.giftTear.right.stayed {
+    opacity: 1;
+    transform: translate(115px,-35px) rotate(24deg) scale(1.12);
+}
+@keyframes tearLeft {
+    0% { opacity: 0; transform: translateX(0) rotate(0) scale(.65); }
+    12% { opacity: 1; }
+    100% { opacity: 1; transform: translate(-115px,-35px) rotate(-24deg) scale(1.12); }
+}
+@keyframes tearRight {
+    0% { opacity: 0; transform: translateX(0) rotate(0) scale(.65); }
+    12% { opacity: 1; }
+    100% { opacity: 1; transform: translate(115px,-35px) rotate(24deg) scale(1.12); }
+}
+
 @media(max-width: 650px) {
     .countdowns { grid-template-columns: 1fr; max-width: 430px; }
     header { padding-top: 45px; }
@@ -180,6 +230,7 @@ footer {
     <div class="test-buttons">
         <button class="test-button" id="hourTest">1 HOUR TEST</button>
         <button class="test-button" id="newYearTest">NEW YEAR TEST</button>
+        <button class="test-button" id="tearTest">3:55:00 TEST</button>
     </div>
     <div id="testStatus" aria-live="polite"></div>
 </section>
@@ -191,6 +242,7 @@ footer {
 </footer>
 
 <canvas id="fireworks"></canvas>
+<div id="giftTearLayer"></div>
 
 <script>
 // CHRISTMAS DECORATIONS
@@ -357,6 +409,44 @@ function animateFireworks() {
 }
 animateFireworks();
 
+// GIFT WRAPPING TEAR TEST — SAME SAVED STATE AS THE MAIN PAGE
+const GIFT_TEAR_STORAGE_KEY = "newYearGiftTearAt355";
+
+function showGiftTear(animate = true) {
+    const layer = document.getElementById("giftTearLayer");
+    if (!layer || layer.dataset.created === "true") return;
+
+    layer.dataset.created = "true";
+
+    const left = document.createElement("div");
+    const right = document.createElement("div");
+
+    left.className = animate ? "giftTear left show" : "giftTear left stayed";
+    right.className = animate ? "giftTear right show" : "giftTear right stayed";
+
+    layer.appendChild(left);
+    layer.appendChild(right);
+
+    if (animate) {
+        left.addEventListener("animationend", () => {
+            left.className = "giftTear left stayed";
+        }, { once: true });
+
+        right.addEventListener("animationend", () => {
+            right.className = "giftTear right stayed";
+        }, { once: true });
+    }
+}
+
+// Restore the torn wrapping after refreshing or reopening the test page.
+try {
+    if (localStorage.getItem(GIFT_TEAR_STORAGE_KEY) === "true") {
+        showGiftTear(false);
+    }
+} catch (error) {
+    // The tests still work if local storage is unavailable.
+}
+
 // TEST BUTTONS
 const testStatus = document.getElementById("testStatus");
 
@@ -383,6 +473,14 @@ document.getElementById("newYearTest").addEventListener("click", () => {
     for (let i = 0; i < 100; i++) {
         setTimeout(launchSmallFirework, i * 35);
     }
+});
+
+document.getElementById("tearTest").addEventListener("click", () => {
+    testStatus.textContent = "TESTING: GIFT WRAPPING TEAR AT 03:55:00";
+    try {
+        localStorage.setItem(GIFT_TEAR_STORAGE_KEY, "true");
+    } catch (error) {}
+    showGiftTear(true);
 });
 
 function showTestAnnouncement(message) {
