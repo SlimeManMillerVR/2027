@@ -18,7 +18,6 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: white;
     overflow-x: hidden;
-
     background-color: #c51e32;
     background-image:
         radial-gradient(circle, #ffffff 2px, transparent 3px),
@@ -29,11 +28,8 @@ body {
             rgba(255,255,255,0.12) 36px,
             rgba(255,255,255,0.12) 40px
         );
-
     background-size: 65px 65px, 100% 100%;
 }
-
-/* Christmas decorations */
 
 .decorations {
     position: fixed;
@@ -51,8 +47,12 @@ body {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-9px) rotate(8deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(8deg);
+    }
 }
 
 header {
@@ -91,7 +91,29 @@ h1 {
     letter-spacing: 1px;
 }
 
-/* Countdown area */
+/* Music button */
+
+#musicButton {
+    display: block;
+    margin: 15px auto 0;
+    padding: 12px 25px;
+    background: white;
+    color: #b71930;
+    border: 3px solid #b71930;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: 0.2s;
+}
+
+#musicButton:hover {
+    transform: scale(1.06);
+    background: #ffe5e5;
+}
+
+/* Countdown */
 
 .countdowns {
     position: relative;
@@ -134,18 +156,10 @@ h1 {
 }
 
 .timezone {
-    font-size: 27px;
+    font-size: clamp(19px, 3vw, 27px);
     font-weight: 1000;
-    letter-spacing: 2px;
-    margin-bottom: 9px;
-}
-
-.target-time {
-    color: #777;
-    font-size: 13px;
-    letter-spacing: 2px;
-    font-weight: bold;
-    margin-bottom: 30px;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
 }
 
 .timer {
@@ -182,14 +196,6 @@ h1 {
     color: #d5a0a0;
 }
 
-.card-footer {
-    margin-top: 30px;
-    font-size: 11px;
-    color: #aaa;
-    letter-spacing: 2px;
-    font-weight: bold;
-}
-
 footer {
     position: relative;
     z-index: 1;
@@ -199,8 +205,6 @@ footer {
     color: #ffe3e3;
     letter-spacing: 2px;
 }
-
-/* Mobile */
 
 @media(max-width: 650px) {
     .countdowns {
@@ -228,7 +232,9 @@ footer {
 <div class="decorations" id="decorations"></div>
 
 <header>
-    <div class="subtitle">🎄 THE MOST WONDERFUL TIME OF THE YEAR 🎄</div>
+    <div class="subtitle">
+        🎄 THE MOST WONDERFUL TIME OF THE YEAR 🎄
+    </div>
 
     <h1>NEW YEAR<br>COUNTDOWN</h1>
 
@@ -237,17 +243,20 @@ footer {
     <p class="description">
         Counting down to a brand new year!
     </p>
+
+    <button id="musicButton">🔔 MUSIC: OFF</button>
 </header>
 
 <main class="countdowns">
 
-    <!-- GMT +1 -->
+    <!-- SLIME YEAR -->
 
     <section class="countdown-card">
-        <div class="timezone">GMT +1</div>
-        <div class="target-time">NEW YEAR · 12:00 AM / 00:00</div>
+
+        <div class="timezone">GMT +1 - SLIME YEAR</div>
 
         <div class="timer">
+
             <div class="time-unit">
                 <div class="number" id="h1">00</div>
                 <div class="unit-label">HOURS</div>
@@ -266,20 +275,18 @@ footer {
                 <div class="number" id="s1">00</div>
                 <div class="unit-label">SECONDS</div>
             </div>
-        </div>
 
-        <div class="card-footer">
-            UNTIL MIDNIGHT · GMT+1
         </div>
     </section>
 
-    <!-- GMT +3 -->
+    <!-- DUCK YEAR -->
 
     <section class="countdown-card">
-        <div class="timezone">GMT +3</div>
-        <div class="target-time">NEW YEAR · 12:00 AM / 00:00</div>
+
+        <div class="timezone">GMT +3 - DUCK YEAR</div>
 
         <div class="timer">
+
             <div class="time-unit">
                 <div class="number" id="h3">00</div>
                 <div class="unit-label">HOURS</div>
@@ -298,10 +305,7 @@ footer {
                 <div class="number" id="s3">00</div>
                 <div class="unit-label">SECONDS</div>
             </div>
-        </div>
 
-        <div class="card-footer">
-            UNTIL MIDNIGHT · GMT+3
         </div>
     </section>
 
@@ -315,7 +319,7 @@ footer {
 
 <script>
 
-// Christmas wrapping paper decorations
+// CHRISTMAS DECORATIONS
 
 const symbols = [
     "🎄", "🍬", "❄️", "🎁",
@@ -339,18 +343,18 @@ for (let i = 0; i < 45; i++) {
     decorations.appendChild(item);
 }
 
-// Countdown calculation
+// COUNTDOWN SYSTEM
 
 function updateCountdown(offset, prefix) {
 
     const now = Date.now();
 
-    // Convert current time to the selected GMT timezone
-    const localTime = new Date(now + offset * 60 * 60 * 1000);
+    const localTime = new Date(
+        now + offset * 60 * 60 * 1000
+    );
 
     const currentYear = localTime.getUTCFullYear();
 
-    // Next January 1st at exactly 00:00
     const target = Date.UTC(
         currentYear + 1,
         0,
@@ -358,7 +362,7 @@ function updateCountdown(offset, prefix) {
         0, 0, 0
     ) - offset * 60 * 60 * 1000;
 
-    let difference = Math.max(0, target - now);
+    const difference = Math.max(0, target - now);
 
     const totalSeconds = Math.floor(difference / 1000);
 
@@ -382,8 +386,100 @@ function updateAll() {
 }
 
 updateAll();
-
 setInterval(updateAll, 1000);
+
+// ORIGINAL CHRISTMAS BELL MUSIC
+
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+
+const notes = [
+    659, 659, 659, 659,
+    659, 659, 659, 784,
+    523, 587, 659, 0,
+    698, 698, 698, 698,
+    698, 659, 659, 659,
+    659, 587, 587, 659,
+    587, 784
+];
+
+let noteIndex = 0;
+
+function playBell() {
+
+    if (!musicPlaying) return;
+
+    const frequency = notes[noteIndex];
+
+    if (frequency > 0) {
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            audioContext.currentTime + 0.03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + 0.3
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.35);
+    }
+
+    noteIndex = (noteIndex + 1) % notes.length;
+}
+
+document.getElementById("musicButton").addEventListener(
+    "click",
+    async () => {
+
+        if (!audioContext) {
+            audioContext = new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+        }
+
+        if (audioContext.state === "suspended") {
+            await audioContext.resume();
+        }
+
+        musicPlaying = !musicPlaying;
+
+        const button = document.getElementById("musicButton");
+
+        if (musicPlaying) {
+
+            button.textContent = "🔔 MUSIC: ON";
+
+            playBell();
+
+            musicTimer = setInterval(playBell, 350);
+
+        } else {
+
+            button.textContent = "🔔 MUSIC: OFF";
+
+            clearInterval(musicTimer);
+        }
+    }
+);
 
 </script>
 
