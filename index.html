@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +18,12 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: white;
     overflow-x: hidden;
-    background: #292929;
+    background-color: #292b2f;
+    background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(255,255,255,0.075), transparent 42%),
+        radial-gradient(ellipse at 82% 78%, rgba(0,0,0,0.22), transparent 48%),
+        linear-gradient(135deg, #34373c 0%, #292c31 48%, #22252a 100%);
+    background-attachment: fixed;
 }
 
 .decorations {
@@ -36,13 +42,8 @@ body {
 }
 
 @keyframes float {
-    0%, 100% {
-        transform: translateY(0) rotate(-8deg);
-    }
-
-    50% {
-        transform: translateY(-9px) rotate(8deg);
-    }
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-9px) rotate(8deg); }
 }
 
 header {
@@ -56,7 +57,7 @@ header {
     font-size: 13px;
     letter-spacing: 5px;
     font-weight: bold;
-    color: #c7c7c7;
+    color: #d4d7dc;
     margin-bottom: 17px;
 }
 
@@ -64,32 +65,30 @@ h1 {
     font-size: clamp(35px, 7vw, 76px);
     font-weight: 1000;
     letter-spacing: 3px;
-    text-shadow: 4px 5px 0 #151515;
+    text-shadow: 4px 5px 0px #17191c;
 }
 
 .header-line {
     width: 100px;
     height: 5px;
-    background: #bdbdbd;
+    background: white;
     margin: 22px auto;
     border-radius: 10px;
 }
 
 .description {
     font-size: 15px;
-    color: #c4c4c4;
+    color: #c7cbd1;
     letter-spacing: 1px;
 }
-
-/* MUSIC BUTTON */
 
 #musicButton {
     display: block;
     margin: 20px auto 0;
     padding: 13px 28px;
-    background: #dedede;
-    color: #292929;
-    border: 3px solid #777;
+    background: #e2e4e7;
+    color: #292c31;
+    border: 3px solid #555b63;
     border-radius: 30px;
     font-weight: bold;
     font-size: 13px;
@@ -101,10 +100,8 @@ h1 {
 
 #musicButton:hover {
     transform: scale(1.06);
-    background: white;
+    background: #ffffff;
 }
-
-/* COUNTDOWN */
 
 .countdowns {
     position: relative;
@@ -117,13 +114,13 @@ h1 {
 }
 
 .countdown-card {
-    background: #dedede;
-    color: #292929;
-    border: 5px solid #bdbdbd;
+    background: #fffafa;
+    color: #b71930;
+    border: 5px solid white;
     border-radius: 15px;
     padding: 35px 20px;
     text-align: center;
-    box-shadow: 0 12px 0 rgba(0,0,0,0.25);
+    box-shadow: 0 12px 0 rgba(90,0,0,0.25);
     position: relative;
     overflow: hidden;
 }
@@ -134,7 +131,7 @@ h1 {
     top: 8px;
     left: 12px;
     font-size: 25px;
-    color: #aaa;
+    color: #e5c8c8;
 }
 
 .countdown-card::after {
@@ -143,7 +140,7 @@ h1 {
     bottom: 8px;
     right: 12px;
     font-size: 25px;
-    color: #aaa;
+    color: #e5c8c8;
 }
 
 .timezone {
@@ -155,7 +152,7 @@ h1 {
 
 #dutchMessage {
     display: none;
-    background: #333;
+    background: #c51e32;
     color: white;
     padding: 13px 18px;
     margin: -12px auto 22px;
@@ -167,15 +164,8 @@ h1 {
 }
 
 @keyframes announcement {
-    from {
-        opacity: 0;
-        transform: scale(0.85);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .timer {
@@ -193,14 +183,14 @@ h1 {
     font-size: clamp(32px, 5vw, 55px);
     font-weight: 1000;
     line-height: 1;
-    color: #292929;
+    color: #c51e32;
     font-variant-numeric: tabular-nums;
 }
 
 .unit-label {
     font-size: 10px;
     letter-spacing: 2px;
-    color: #666;
+    color: #888;
     font-weight: bold;
     margin-top: 10px;
 }
@@ -209,7 +199,7 @@ h1 {
     font-size: 35px;
     font-weight: bold;
     margin-top: -15px;
-    color: #777;
+    color: #d5a0a0;
 }
 
 footer {
@@ -218,11 +208,9 @@ footer {
     text-align: center;
     padding: 20px;
     font-size: 12px;
-    color: #c7c7c7;
+    color: #c5c9cf;
     letter-spacing: 2px;
 }
-
-/* FIREWORK CANVAS */
 
 #fireworks {
     position: fixed;
@@ -233,110 +221,165 @@ footer {
     z-index: 10;
 }
 
-/* CONCRETE CRACK EFFECT */
+/* ==================================
+   CONCRETE CRACK SYSTEM
+   ================================== */
 
 #concreteCrack {
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 8;
+    top: 0;
+    right: 0;
+    width: min(46vw, 520px);
+    height: min(48vh, 420px);
+    z-index: 30;
     pointer-events: none;
-    overflow: hidden;
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transform: translate(18px, -18px) scale(.92);
+    transform-origin: top right;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
 }
 
-#concreteCrack.visible {
+#concreteCrack.show {
+    animation: crackAppear 1.35s cubic-bezier(.16,.75,.25,1) forwards;
+}
+
+#concreteCrack.stayed {
     opacity: 1;
+    transform: translate(0,0) scale(1);
 }
 
 #concreteCrack svg {
+    display: block;
     width: 100%;
     height: 100%;
-    position: absolute;
-    inset: 0;
     overflow: visible;
 }
 
-.crack-line {
+#concreteCrack .crack-shadow {
     fill: none;
-    stroke: rgba(10,10,10,0.95);
+    stroke: #111316;
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: bevel;
+}
+
+#concreteCrack .crack-edge {
+    fill: none;
+    stroke: #aeb4bc;
     stroke-width: 3;
     stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke-linejoin: bevel;
+    opacity: .78;
 }
 
-.crack-thin {
+#concreteCrack .small-crack {
     fill: none;
-    stroke: rgba(5,5,5,0.9);
-    stroke-width: 1.5;
+    stroke: #171a1e;
+    stroke-width: 6;
     stroke-linecap: round;
+    stroke-linejoin: bevel;
 }
 
-.crack-highlight {
-    fill: none;
-    stroke: rgba(150,150,150,0.35);
-    stroke-width: 1;
-    stroke-linecap: round;
+#concreteCrack .chip {
+    fill: #191c20;
+    stroke: #747b84;
+    stroke-width: 2;
 }
 
-#concreteCrack.stage1 .crack-line {
-    stroke-width: 2.5;
+@keyframes crackAppear {
+    0% {
+        opacity: 0;
+        transform: translate(18px,-18px) scale(.92);
+    }
+    65% {
+        opacity: 1;
+        transform: translate(-3px,2px) scale(1.015);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(0,0) scale(1);
+    }
 }
 
-#concreteCrack.stage2 .crack-line {
-    stroke-width: 3.5;
-}
+/* SECOND STAGE: CRACKS SPREAD ACROSS THE SCREEN */
 
-#concreteCrack.stage3 .crack-line {
-    stroke-width: 4;
-}
-
-.glass-piece {
-    transform-box: fill-box;
+#concreteCrack.stage2,
+#concreteCrack.stage3 {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
     transform-origin: center;
 }
 
-#concreteCrack.stage3 .break-away .glass-piece {
-    animation: glassBreak 1.8s ease forwards;
+#concreteCrack.stage2 svg,
+#concreteCrack.stage3 svg {
+    width: 100%;
+    height: 100%;
+}
+
+#concreteCrack.stage2 {
+    animation: spreadCrack 1.4s ease-out forwards;
+}
+
+@keyframes spreadCrack {
+    from {
+        opacity: 0.2;
+        filter: drop-shadow(0 0 0 rgba(0,0,0,0));
+    }
+    to {
+        opacity: 1;
+        filter: drop-shadow(0 8px 14px rgba(0,0,0,.65));
+    }
+}
+
+/* THIRD STAGE: GLASS BREAKS AWAY */
+
+#concreteCrack.stage3 {
+    animation: screenShatter 1.8s ease forwards;
 }
 
 #concreteCrack.stage3 .break-away {
     animation: glassDisappear 1.8s ease forwards;
 }
 
-#concreteCrack.stage3 .bottom-left {
-    opacity: 1;
-    transform: none;
+#concreteCrack.stage3 .glass-piece {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glassBreak 1.8s cubic-bezier(.55,.05,.8,.3) forwards;
+}
+
+@keyframes screenShatter {
+    0% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+@keyframes glassDisappear {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
 }
 
 @keyframes glassBreak {
     0% {
-        transform: translate(0, 0) rotate(0deg) scale(1);
+        transform: translate(0,0) rotate(0deg) scale(1);
         opacity: 1;
     }
-
     100% {
-        transform: translate(
-            var(--move-x),
-            var(--move-y)
-        ) rotate(var(--rotation)) scale(0.8);
+        transform: translate(var(--move-x), var(--move-y))
+                   rotate(var(--rotation)) scale(.65);
         opacity: 0;
     }
 }
 
-@keyframes glassDisappear {
-    0% {
-        opacity: 1;
-    }
+/* THE ONLY PIECE THAT REMAINS */
 
-    100% {
-        opacity: 0;
-    }
+#concreteCrack .bottom-left-piece {
+    fill: #191c20;
+    stroke: #aeb4bc;
+    stroke-width: 3;
+    stroke-linejoin: bevel;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,.7));
 }
-
-/* MOBILE */
 
 @media(max-width: 650px) {
     .countdowns {
@@ -355,6 +398,11 @@ footer {
     .time-unit {
         min-width: 58px;
     }
+
+    #concreteCrack:not(.stage2):not(.stage3) {
+        width: 68vw;
+        height: 34vh;
+    }
 }
 </style>
 </head>
@@ -364,7 +412,6 @@ footer {
 <div class="decorations" id="decorations"></div>
 
 <header>
-
     <div class="subtitle">
         🎄 THE MOST WONDERFUL TIME OF THE YEAR 🎄
     </div>
@@ -382,21 +429,15 @@ footer {
     <button id="musicButton">
         🔔 MUSIC: OFF
     </button>
-
 </header>
 
 <main class="countdowns">
 
-    <!-- DUTCH YEAR - GMT+1 -->
-
     <section class="countdown-card">
-
         <div class="timezone">DUTCH YEAR</div>
-
         <div id="dutchMessage" aria-live="polite"></div>
 
         <div class="timer">
-
             <div class="time-unit">
                 <div class="number" id="h1">00</div>
                 <div class="unit-label">HOURS</div>
@@ -415,19 +456,13 @@ footer {
                 <div class="number" id="s1">00</div>
                 <div class="unit-label">SECONDS</div>
             </div>
-
         </div>
-
     </section>
 
-    <!-- SLIME YEAR - GMT+3 -->
-
     <section class="countdown-card">
-
         <div class="timezone">SLIME YEAR</div>
 
         <div class="timer">
-
             <div class="time-unit">
                 <div class="number" id="h3">00</div>
                 <div class="unit-label">HOURS</div>
@@ -446,9 +481,7 @@ footer {
                 <div class="number" id="s3">00</div>
                 <div class="unit-label">SECONDS</div>
             </div>
-
         </div>
-
     </section>
 
 </main>
@@ -459,15 +492,12 @@ footer {
     MADE FOR THE NEW YEAR CELEBRATION
 </footer>
 
-<div id="concreteCrack"></div>
-
 <canvas id="fireworks"></canvas>
+<div id="concreteCrack" aria-hidden="true"></div>
 
 <script>
 
-// ====================================
 // CHRISTMAS DECORATIONS
-// ====================================
 
 const symbols = [
     "🎄", "🍬", "❄️", "🎁",
@@ -477,7 +507,6 @@ const symbols = [
 const decorations = document.getElementById("decorations");
 
 for (let i = 0; i < 45; i++) {
-
     const item = document.createElement("div");
 
     item.className = "decoration";
@@ -485,34 +514,23 @@ for (let i = 0; i < 45; i++) {
 
     item.style.left = Math.random() * 100 + "%";
     item.style.top = Math.random() * 100 + "%";
-
-    item.style.fontSize =
-        (17 + Math.random() * 15) + "px";
-
-    item.style.animationDelay =
-        Math.random() * 4 + "s";
-
-    item.style.animationDuration =
-        (3 + Math.random() * 3) + "s";
+    item.style.fontSize = (17 + Math.random() * 15) + "px";
+    item.style.animationDelay = Math.random() * 4 + "s";
+    item.style.animationDuration = (3 + Math.random() * 3) + "s";
 
     decorations.appendChild(item);
 }
 
 
-// ====================================
-// COUNTDOWN SYSTEM + DUTCH ANNOUNCEMENTS
-// ====================================
+// COUNTDOWN SYSTEM
 
 let previousDutchHourBucket = null;
 let oneHourAnnouncementDone = false;
 let lastDutchLocalYear = null;
 
 function getCountdown(offset) {
-
     const now = Date.now();
-
     const localTime = new Date(now + offset * 3600000);
-
     const currentYear = localTime.getUTCFullYear();
 
     const target = Date.UTC(
@@ -531,13 +549,8 @@ function getCountdown(offset) {
 }
 
 function displayCountdown(prefix, totalSeconds) {
-
     const hours = Math.floor(totalSeconds / 3600);
-
-    const minutes = Math.floor(
-        (totalSeconds % 3600) / 60
-    );
-
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
 
     document.getElementById("h" + prefix).textContent =
@@ -551,37 +564,25 @@ function displayCountdown(prefix, totalSeconds) {
 }
 
 function showDutchAnnouncement(message) {
-
     const announcement = document.getElementById("dutchMessage");
-
     announcement.textContent = message;
     announcement.style.display = "block";
 }
 
 function handleDutchEvents(dutch) {
-
     const currentYear = dutch.localYear;
     const totalSeconds = dutch.totalSeconds;
 
-    // Detect the moment DUTCH YEAR enters the new calendar year.
-
     if (lastDutchLocalYear === null) {
-
         lastDutchLocalYear = currentYear;
-
     } else if (currentYear !== lastDutchLocalYear) {
-
         lastDutchLocalYear = currentYear;
 
         showDutchAnnouncement("HAPPY NEW YEAR!");
 
-        // 25 large fireworks.
-
         for (let i = 0; i < 25; i++) {
             setTimeout(launchBigFirework, i * 180);
         }
-
-        // 100 small fireworks.
 
         for (let i = 0; i < 100; i++) {
             setTimeout(launchSmallFirework, i * 35);
@@ -589,16 +590,11 @@ function handleDutchEvents(dutch) {
 
         previousDutchHourBucket = Math.ceil(totalSeconds / 3600);
         oneHourAnnouncementDone = false;
-
         return;
     }
 
-    // The one-hour announcement and five large fireworks.
-
     if (totalSeconds <= 3600 && !oneHourAnnouncementDone) {
-
         oneHourAnnouncementDone = true;
-
         showDutchAnnouncement("1 HOUR LEFT");
 
         for (let i = 0; i < 5; i++) {
@@ -606,323 +602,330 @@ function handleDutchEvents(dutch) {
         }
     }
 
-    // One large firework whenever the remaining full-hour bucket decreases.
-
     const currentHourBucket = Math.ceil(totalSeconds / 3600);
 
     if (previousDutchHourBucket === null) {
-
         previousDutchHourBucket = currentHourBucket;
-
     } else if (
         currentHourBucket < previousDutchHourBucket &&
         currentHourBucket > 1 &&
         totalSeconds > 3600
     ) {
-
         launchBigFirework();
-
         previousDutchHourBucket = currentHourBucket;
-
     } else if (currentHourBucket < previousDutchHourBucket) {
-
         previousDutchHourBucket = currentHourBucket;
     }
 }
 
 
-// ====================================
-// CONCRETE CRACK SYSTEM
-// ====================================
+// ==================================
+// CONCRETE CRACK: THREE STAGES
+// ==================================
 
-const concreteCrack = document.getElementById("concreteCrack");
+const CONCRETE_CRACK_STORAGE_KEY = "newYearConcreteCrackStage";
+const crackElement = document.getElementById("concreteCrack");
 
-const CRACK_KEY = "newYearConcreteCrackStage";
+let currentCrackStage = 0;
 
-let crackStage = Number(
-    localStorage.getItem(CRACK_KEY) || 0
-);
 
-function createCrackSVG(stage) {
+// STAGE 1: 03:45:00
 
-    if (stage === 1) {
+function getStageOneSVG() {
+    return `
+    <svg viewBox="0 0 500 400" preserveAspectRatio="xMaxYMin meet">
 
-        return `
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="chip"
+        d="M500 0 L500 128 L468 116 L449 137 L425 111 L399 124 L376 96 L349 112 L330 83 L309 99 L286 72 L268 90 L246 65 L224 80 L205 55 L184 69 L166 43 L145 57 L128 30 L108 44 L91 16 L76 28 L59 0 Z"
+        opacity=".48"/>
 
-            <path class="crack-line"
-                d="M 500 0 L 488 90 L 520 150 L 485 220
-                   L 510 280 L 475 350 L 500 420
-                   L 455 490 L 480 550" />
+        <path class="crack-shadow"
+        d="M500 42 L467 68 L450 101 L421 119 L404 153 L374 168 L356 205 L327 218 L309 250 L281 264 L267 300 L239 319 L220 357 L194 382"/>
 
-            <path class="crack-line"
-                d="M 488 90 L 420 130 L 390 190
-                   L 330 220 L 300 280" />
+        <path class="crack-edge"
+        d="M500 37 L463 64 L446 97 L417 115 L400 149 L370 164 L352 201 L323 214 L305 246 L277 260 L263 296 L235 315 L216 353 L190 378"/>
 
-            <path class="crack-thin"
-                d="M 520 150 L 580 190 L 620 250
-                   L 680 280" />
+        <path class="small-crack"
+        d="M451 101 L420 88 L399 61 L370 48 L350 20"/>
 
-            <path class="crack-thin"
-                d="M 485 220 L 420 260 L 390 320" />
+        <path class="crack-edge"
+        d="M448 96 L417 83 L396 56 L367 43"/>
 
-            <path class="crack-highlight"
-                d="M 495 0 L 483 90 L 515 150" />
+        <path class="small-crack"
+        d="M404 153 L430 174 L439 203 L466 224 L478 251"/>
 
-            <path class="crack-highlight"
-                d="M 480 220 L 505 280 L 470 350" />
+        <path class="crack-edge"
+        d="M409 157 L435 178 L444 207 L471 228"/>
 
-        </svg>
-        `;
-    }
+        <path class="small-crack"
+        d="M356 205 L326 190 L300 195 L278 178 L251 181"/>
 
-    if (stage === 2) {
+        <path class="crack-edge"
+        d="M351 200 L321 185 L295 190 L273 173"/>
 
-        return `
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="small-crack"
+        d="M309 250 L333 276 L335 305 L356 328"/>
 
-            <path class="crack-line"
-                d="M 500 0 L 488 90 L 520 150 L 485 220
-                   L 510 280 L 475 350 L 500 420
-                   L 455 490 L 480 550 L 430 620
-                   L 455 700 L 400 770 L 420 850" />
+        <path class="crack-edge"
+        d="M304 246 L328 272 L330 301"/>
 
-            <path class="crack-line"
-                d="M 488 90 L 420 130 L 390 190
-                   L 330 220 L 300 280 L 230 320
-                   L 190 390 L 110 420" />
+        <path class="small-crack"
+        d="M267 300 L238 286 L211 292 L187 278"/>
 
-            <path class="crack-line"
-                d="M 520 150 L 580 190 L 620 250
-                   L 680 280 L 720 350 L 800 390
-                   L 850 460" />
+        <path class="crack-edge"
+        d="M262 295 L233 281 L206 287"/>
 
-            <path class="crack-line"
-                d="M 485 220 L 420 260 L 390 320
-                   L 330 370 L 290 430 L 220 470
-                   L 160 530" />
+        <path class="small-crack"
+        d="M220 357 L244 373 L254 397"/>
 
-            <path class="crack-line"
-                d="M 500 420 L 560 460 L 600 520
-                   L 680 560 L 730 630 L 820 680" />
+        <path class="crack-edge"
+        d="M215 352 L239 368"/>
 
-            <path class="crack-line"
-                d="M 455 490 L 390 530 L 350 590
-                   L 290 640 L 250 710 L 180 760" />
+    </svg>`;
+}
 
-            <path class="crack-line"
-                d="M 480 550 L 540 610 L 560 680
-                   L 630 730 L 680 810 L 760 870" />
 
-            <path class="crack-thin"
-                d="M 390 190 L 350 150 L 320 100" />
+// STAGE 2: 03:05:00
+// Cracks spread across the screen.
 
-            <path class="crack-thin"
-                d="M 620 250 L 670 210 L 700 160" />
+function getStageTwoSVG() {
+    return `
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
 
-            <path class="crack-thin"
-                d="M 330 370 L 270 340 L 230 290" />
+        <g class="crack-shadow">
+            <path d="M1600 20 L1480 100 L1390 190 L1280 230 L1190 330 L1070 370 L970 470 L850 500 L760 590 L640 620 L530 720 L400 770 L270 890"/>
+            <path d="M1390 190 L1320 100 L1200 65 L1100 0"/>
+            <path d="M1280 230 L1370 300 L1430 420 L1550 490"/>
+            <path d="M1190 330 L1070 270 L950 290 L850 230 L740 240"/>
+            <path d="M970 470 L1050 560 L1060 670 L1160 770"/>
+            <path d="M760 590 L650 520 L540 540 L430 470 L310 490"/>
+            <path d="M530 720 L640 790 L680 900"/>
+            <path d="M850 500 L790 400 L700 350 L620 260"/>
+            <path d="M400 770 L300 700 L180 730 L80 650"/>
+            <path d="M1480 100 L1530 30"/>
+            <path d="M1070 370 L1100 450 L1160 490"/>
+        </g>
 
-            <path class="crack-thin"
-                d="M 600 520 L 650 480 L 710 450" />
+        <g class="crack-edge">
+            <path d="M1595 14 L1475 94 L1385 184 L1275 224 L1185 324 L1065 364 L965 464 L845 494 L755 584 L635 614 L525 714 L395 764 L265 884"/>
+            <path d="M1385 184 L1315 94 L1195 59 L1095 0"/>
+            <path d="M1275 224 L1365 294 L1425 414 L1545 484"/>
+            <path d="M1185 324 L1065 264 L945 284 L845 224 L735 234"/>
+            <path d="M965 464 L1045 554 L1055 664 L1155 764"/>
+            <path d="M755 584 L645 514 L535 534 L425 464 L305 484"/>
+            <path d="M525 714 L635 784 L675 894"/>
+            <path d="M845 494 L785 394 L695 344 L615 254"/>
+            <path d="M395 764 L295 694 L175 724 L75 644"/>
+        </g>
 
-            <path class="crack-thin"
-                d="M 350 590 L 300 560 L 250 520" />
+        <g class="small-crack">
+            <path d="M1480 100 L1510 180 L1570 220"/>
+            <path d="M1320 100 L1290 40 L1240 0"/>
+            <path d="M1430 420 L1370 470 L1340 550"/>
+            <path d="M1070 270 L1040 180 L980 130"/>
+            <path d="M850 230 L820 150 L760 100"/>
+            <path d="M1060 670 L1000 730 L970 820"/>
+            <path d="M650 520 L590 450 L520 430"/>
+            <path d="M430 470 L370 390 L300 360"/>
+            <path d="M640 790 L580 840 L550 900"/>
+            <path d="M300 700 L230 640 L160 620"/>
+            <path d="M180 730 L130 790 L80 820"/>
+        </g>
 
-            <path class="crack-thin"
-                d="M 560 680 L 520 740 L 480 790" />
+    </svg>`;
+}
 
-            <path class="crack-highlight"
-                d="M 495 0 L 483 90 L 515 150
-                   L 480 220 L 505 280" />
 
-        </svg>
-        `;
-    }
+// STAGE 3: 03:00:00
+// The glass breaks away. Only one fragment remains.
 
-    if (stage === 3) {
+function getStageThreeSVG() {
+    return `
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
 
-        return `
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <g class="break-away">
 
-            <g class="break-away">
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:100px;--move-y:-120px;--rotation:22deg"
-                    d="M 500 0 L 488 90 L 520 150 L 485 220
-                       L 510 280 L 475 350 L 500 420
-                       L 455 490 L 480 550" />
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:-180px;--move-y:-90px;--rotation:-35deg"
-                    d="M 488 90 L 420 130 L 390 190
-                       L 330 220 L 300 280 L 230 320
-                       L 190 390 L 110 420" />
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:180px;--move-y:-150px;--rotation:30deg"
-                    d="M 520 150 L 580 190 L 620 250
-                       L 680 280 L 720 350 L 800 390
-                       L 850 460" />
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:-130px;--move-y:140px;--rotation:-20deg"
-                    d="M 485 220 L 420 260 L 390 320
-                       L 330 370 L 290 430 L 220 470
-                       L 160 530" />
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:160px;--move-y:130px;--rotation:35deg"
-                    d="M 500 420 L 560 460 L 600 520
-                       L 680 560 L 730 630 L 820 680" />
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:-100px;--move-y:180px;--rotation:-30deg"
-                    d="M 455 490 L 390 530 L 350 590
-                       L 290 640 L 250 710 L 180 760" />
-
-                <path class="crack-line glass-piece"
-                    style="--move-x:130px;--move-y:180px;--rotation:25deg"
-                    d="M 480 550 L 540 610 L 560 680
-                       L 630 730 L 680 810 L 760 870" />
-
-                <path class="crack-thin glass-piece"
-                    style="--move-x:-150px;--move-y:-100px;--rotation:-25deg"
-                    d="M 390 190 L 350 150 L 320 100" />
-
-                <path class="crack-thin glass-piece"
-                    style="--move-x:170px;--move-y:-100px;--rotation:25deg"
-                    d="M 620 250 L 670 210 L 700 160" />
-
-                <path class="crack-thin glass-piece"
-                    style="--move-x:-120px;--move-y:100px;--rotation:-20deg"
-                    d="M 330 370 L 270 340 L 230 290" />
-
-                <path class="crack-thin glass-piece"
-                    style="--move-x:150px;--move-y:120px;--rotation:20deg"
-                    d="M 600 520 L 650 480 L 710 450" />
-
-                <path class="crack-thin glass-piece"
-                    style="--move-x:-100px;--move-y:150px;--rotation:-30deg"
-                    d="M 350 590 L 300 560 L 250 520" />
-
+            <g class="glass-piece"
+               style="--move-x: -220px; --move-y: -300px; --rotation: -35deg;">
+                <path class="chip"
+                d="M1600 0 L1400 0 L1470 100 L1600 180 Z"/>
             </g>
 
-            <!-- The only fragment that stays -->
-            <g class="bottom-left">
-
-                <path class="crack-line"
-                    d="M 0 1000 L 0 850 L 70 810
-                       L 100 740 L 170 700
-                       L 210 640 L 270 610
-                       L 290 540" />
-
-                <path class="crack-thin"
-                    d="M 0 850 L 60 880 L 100 940" />
-
-                <path class="crack-highlight"
-                    d="M 0 860 L 65 820 L 95 750" />
-
+            <g class="glass-piece"
+               style="--move-x: 300px; --move-y: -250px; --rotation: 45deg;">
+                <path class="chip"
+                d="M1600 180 L1470 100 L1390 190 L1500 300 Z"/>
             </g>
 
-        </svg>
-        `;
-    }
+            <g class="glass-piece"
+               style="--move-x: 350px; --move-y: 180px; --rotation: 65deg;">
+                <path class="chip"
+                d="M1600 180 L1500 300 L1600 430 Z"/>
+            </g>
 
-    return "";
+            <g class="glass-piece"
+               style="--move-x: 200px; --move-y: 350px; --rotation: 90deg;">
+                <path class="chip"
+                d="M1500 300 L1390 190 L1280 230 L1370 420 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -300px; --move-y: 250px; --rotation: -60deg;">
+                <path class="chip"
+                d="M1280 230 L1190 330 L1070 370 L1170 490 L1370 420 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -250px; --move-y: -300px; --rotation: 40deg;">
+                <path class="chip"
+                d="M1390 190 L1320 100 L1200 65 L1190 330 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: 100px; --move-y: 350px; --rotation: 70deg;">
+                <path class="chip"
+                d="M1170 490 L1070 370 L970 470 L1060 670 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -350px; --move-y: 150px; --rotation: -45deg;">
+                <path class="chip"
+                d="M970 470 L850 500 L760 590 L900 680 L1060 670 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -250px; --move-y: -350px; --rotation: 35deg;">
+                <path class="chip"
+                d="M850 500 L970 470 L850 230 L740 240 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -400px; --move-y: 300px; --rotation: -70deg;">
+                <path class="chip"
+                d="M760 590 L640 620 L530 720 L680 790 L900 680 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -300px; --move-y: 250px; --rotation: 50deg;">
+                <path class="chip"
+                d="M530 720 L400 770 L270 890 L500 900 L680 790 Z"/>
+            </g>
+
+            <g class="glass-piece"
+               style="--move-x: -350px; --move-y: -250px; --rotation: -50deg;">
+                <path class="chip"
+                d="M640 620 L530 540 L430 470 L310 490 L400 770 L530 720 Z"/>
+            </g>
+
+        </g>
+
+        <!-- This small piece stays at the bottom-left corner -->
+        <path class="bottom-left-piece"
+        d="M0 900 L0 790 L45 815 L75 785 L105 830 L145 820 L175 900 Z"/>
+
+    </svg>`;
 }
 
 
 function showConcreteCrack(stage, animate = true) {
+    if (stage <= currentCrackStage) return;
 
-    if (stage <= 0) return;
+    currentCrackStage = stage;
 
-    concreteCrack.innerHTML = createCrackSVG(stage);
+    crackElement.className = "";
+    crackElement.innerHTML = "";
 
-    concreteCrack.className = "visible stage" + stage;
+    if (stage === 1) {
+        crackElement.innerHTML = getStageOneSVG();
 
-    if (!animate) {
-        concreteCrack.classList.add("stayed");
+        if (animate) {
+            crackElement.className = "show";
+
+            crackElement.addEventListener("animationend", () => {
+                if (currentCrackStage === 1) {
+                    crackElement.className = "stayed";
+                }
+            }, { once: true });
+        } else {
+            crackElement.className = "stayed";
+        }
     }
 
-    crackStage = stage;
+    if (stage === 2) {
+        crackElement.innerHTML = getStageTwoSVG();
+        crackElement.className = "stage2";
+    }
 
-    localStorage.setItem(CRACK_KEY, String(stage));
+    if (stage === 3) {
+        crackElement.innerHTML = getStageThreeSVG();
+        crackElement.className = "stage3";
+    }
+
+    try {
+        localStorage.setItem(
+            CONCRETE_CRACK_STORAGE_KEY,
+            String(stage)
+        );
+    } catch (error) {}
 }
 
 
-function updateConcreteCrack(totalSeconds) {
+// RESTORE CRACK STAGE AFTER REFRESH
 
-    let newStage = 0;
+const CONCRETE_CRACK_STORAGE_KEY = "newYearConcreteCrackStage";
 
-    // 3 HOURS 45 MINUTES
+try {
+    const savedStage = Number(
+        localStorage.getItem(CONCRETE_CRACK_STORAGE_KEY) || 0
+    );
 
-    if (totalSeconds <= 13500) {
-        newStage = 1;
+    if (savedStage >= 1 && savedStage <= 3) {
+        showConcreteCrack(savedStage, false);
+    }
+} catch (error) {}
+
+
+// CHECK CRACK STAGES USING DUTCH COUNTDOWN
+
+function updateConcreteCrack(dutchSeconds) {
+
+    // 03:45:00
+    if (dutchSeconds <= 3 * 3600 + 45 * 60) {
+        showConcreteCrack(1);
     }
 
-    // 3 HOURS 5 MINUTES
-
-    if (totalSeconds <= 11100) {
-        newStage = 2;
+    // 03:05:00
+    if (dutchSeconds <= 3 * 3600 + 5 * 60) {
+        showConcreteCrack(2);
     }
 
-    // 3 HOURS
-
-    if (totalSeconds <= 10800) {
-        newStage = 3;
-    }
-
-    if (newStage > crackStage) {
-
-        showConcreteCrack(newStage, true);
-
-    } else if (crackStage === 0 && newStage > 0) {
-
-        showConcreteCrack(newStage, false);
+    // 03:00:00
+    if (dutchSeconds <= 3 * 3600) {
+        showConcreteCrack(3);
     }
 }
 
 
-// Restore the crack state after refreshing the page.
-
-if (crackStage > 0) {
-
-    concreteCrack.innerHTML = createCrackSVG(crackStage);
-
-    concreteCrack.className =
-        "visible stage" + crackStage + " stayed";
-}
-
-
-// ====================================
-// UPDATE ALL COUNTDOWNS
-// ====================================
+// UPDATE ALL
 
 function updateAll() {
 
     // DUTCH YEAR: GMT+1
-
     const dutch = getCountdown(1);
-
-    displayCountdown("1", dutch.totalSeconds);
-
-    handleDutchEvents(dutch);
 
     updateConcreteCrack(dutch.totalSeconds);
 
+    displayCountdown("1", dutch.totalSeconds);
+    handleDutchEvents(dutch);
 
     // SLIME YEAR: GMT+3
-
     const slime = getCountdown(3);
 
     displayCountdown("3", slime.totalSeconds);
 }
 
 
-// ====================================
 // CHRISTMAS MUSIC PLAYER
-// ====================================
 
 const music = new Audio("christma12132131s.mp4");
 
@@ -934,22 +937,14 @@ const musicButton = document.getElementById("musicButton");
 musicButton.addEventListener("click", async () => {
 
     if (music.paused) {
-
         try {
-
             await music.play();
-
             musicButton.textContent = "🔔 MUSIC: ON";
-
         } catch (error) {
-
             musicButton.textContent = "🔔 CLICK TO PLAY";
         }
-
     } else {
-
         music.pause();
-
         musicButton.textContent = "🔔 MUSIC: OFF";
     }
 });
@@ -959,16 +954,12 @@ music.addEventListener("ended", () => {
 });
 
 
-// ====================================
 // FIREWORK SYSTEM
-// ====================================
 
 const canvas = document.getElementById("fireworks");
-
 const ctx = canvas.getContext("2d");
 
 function resizeCanvas() {
-
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = window.innerWidth * dpr;
@@ -981,69 +972,39 @@ function resizeCanvas() {
 }
 
 resizeCanvas();
-
 window.addEventListener("resize", resizeCanvas);
 
 let particles = [];
 let rockets = [];
 
-
-// LARGE FIREWORKS
-
 function launchBigFirework() {
-
     rockets.push({
-
         x: Math.random() * window.innerWidth,
-
         y: window.innerHeight,
-
-        targetY:
-            Math.random() * window.innerHeight * 0.4 + 50,
-
+        targetY: Math.random() * window.innerHeight * 0.4 + 50,
         speed: 8 + Math.random() * 2,
-
         color: `hsl(${Math.random() * 360},100%,60%)`,
-
         size: 4,
-
         particleCount: 130,
-
         big: true
     });
 }
 
-
-// SMALL FIREWORKS
-
 function launchSmallFirework() {
-
     rockets.push({
-
         x: Math.random() * window.innerWidth,
-
         y: window.innerHeight,
-
-        targetY:
-            Math.random() * window.innerHeight * 0.55 + 40,
-
+        targetY: Math.random() * window.innerHeight * 0.55 + 40,
         speed: 9 + Math.random() * 3,
-
         color: `hsl(${Math.random() * 360},100%,65%)`,
-
         size: 2,
-
         particleCount: 20,
-
         big: false
     });
 }
 
-
 function explode(x, y, color, count, big) {
-
     for (let i = 0; i < count; i++) {
-
         const angle = Math.random() * Math.PI * 2;
 
         const speed = big
@@ -1051,47 +1012,28 @@ function explode(x, y, color, count, big) {
             : Math.random() * 3 + 0.5;
 
         particles.push({
-
             x,
             y,
-
             vx: Math.cos(angle) * speed,
-
             vy: Math.sin(angle) * speed,
-
             life: big ? 110 : 65,
-
             maxLife: big ? 110 : 65,
-
             color,
-
             radius: big ? 3 : 1.5
         });
     }
 }
 
-
 function animateFireworks() {
-
-    ctx.clearRect(
-        0,
-        0,
-        window.innerWidth,
-        window.innerHeight
-    );
-
-    // Rockets
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     for (let i = rockets.length - 1; i >= 0; i--) {
-
         const rocket = rockets[i];
 
         rocket.y -= rocket.speed;
 
         ctx.fillStyle = rocket.color;
-
         ctx.beginPath();
-
         ctx.arc(
             rocket.x,
             rocket.y,
@@ -1099,11 +1041,9 @@ function animateFireworks() {
             0,
             Math.PI * 2
         );
-
         ctx.fill();
 
         if (rocket.y <= rocket.targetY) {
-
             explode(
                 rocket.x,
                 rocket.y,
@@ -1116,18 +1056,13 @@ function animateFireworks() {
         }
     }
 
-    // Explosion particles
-
     for (let i = particles.length - 1; i >= 0; i--) {
-
         const particle = particles[i];
 
         particle.x += particle.vx;
         particle.y += particle.vy;
-
         particle.vy += 0.035;
         particle.vx *= 0.99;
-
         particle.life--;
 
         ctx.globalAlpha = Math.max(
@@ -1136,9 +1071,7 @@ function animateFireworks() {
         );
 
         ctx.fillStyle = particle.color;
-
         ctx.beginPath();
-
         ctx.arc(
             particle.x,
             particle.y,
@@ -1146,7 +1079,6 @@ function animateFireworks() {
             0,
             Math.PI * 2
         );
-
         ctx.fill();
 
         if (particle.life <= 0) {
@@ -1155,22 +1087,16 @@ function animateFireworks() {
     }
 
     ctx.globalAlpha = 1;
-
     requestAnimationFrame(animateFireworks);
 }
 
 animateFireworks();
 
-
-// ====================================
-// START COUNTDOWN
-// ====================================
-
 updateAll();
-
 setInterval(updateAll, 1000);
 
 </script>
 
 </body>
 </html>
+
