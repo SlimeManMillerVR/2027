@@ -221,9 +221,7 @@ footer {
     z-index: 10;
 }
 
-/* ==================================
-   CONCRETE CRACK SYSTEM
-   ================================== */
+/* CONCRETE CRACK SYSTEM */
 
 #concreteCrack {
     position: fixed;
@@ -301,7 +299,7 @@ footer {
     }
 }
 
-/* SECOND STAGE: CRACKS SPREAD ACROSS THE SCREEN */
+/* SECOND STAGE */
 
 #concreteCrack.stage2,
 #concreteCrack.stage3 {
@@ -333,7 +331,7 @@ footer {
     }
 }
 
-/* THIRD STAGE: GLASS BREAKS AWAY */
+/* THIRD STAGE */
 
 #concreteCrack.stage3 {
     animation: screenShatter 1.8s ease forwards;
@@ -369,6 +367,22 @@ footer {
                    rotate(var(--rotation)) scale(.65);
         opacity: 0;
     }
+}
+
+/* DISABLE ANIMATION WHEN RESTORING CURRENT STAGE */
+
+#concreteCrack.no-animation {
+    animation: none !important;
+}
+
+#concreteCrack.no-animation .break-away,
+#concreteCrack.no-animation .glass-piece {
+    animation: none !important;
+    opacity: 0;
+}
+
+#concreteCrack.no-animation .bottom-left-piece {
+    opacity: 1;
 }
 
 /* THE ONLY PIECE THAT REMAINS */
@@ -621,9 +635,9 @@ function handleDutchEvents(dutch) {
 
 // ==================================
 // CONCRETE CRACK: THREE STAGES
+// NO LOCAL STORAGE
 // ==================================
 
-const CONCRETE_CRACK_STORAGE_KEY = "newYearConcreteCrackStage";
 const crackElement = document.getElementById("concreteCrack");
 
 let currentCrackStage = 0;
@@ -686,7 +700,6 @@ function getStageOneSVG() {
 
 
 // STAGE 2: 03:05:00
-// Cracks spread across the screen.
 
 function getStageTwoSVG() {
     return `
@@ -737,7 +750,6 @@ function getStageTwoSVG() {
 
 
 // STAGE 3: 03:00:00
-// The glass breaks away. Only one fragment remains.
 
 function getStageThreeSVG() {
     return `
@@ -747,79 +759,66 @@ function getStageThreeSVG() {
 
             <g class="glass-piece"
                style="--move-x: -220px; --move-y: -300px; --rotation: -35deg;">
-                <path class="chip"
-                d="M1600 0 L1400 0 L1470 100 L1600 180 Z"/>
+                <path class="chip" d="M1600 0 L1400 0 L1470 100 L1600 180 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: 300px; --move-y: -250px; --rotation: 45deg;">
-                <path class="chip"
-                d="M1600 180 L1470 100 L1390 190 L1500 300 Z"/>
+                <path class="chip" d="M1600 180 L1470 100 L1390 190 L1500 300 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: 350px; --move-y: 180px; --rotation: 65deg;">
-                <path class="chip"
-                d="M1600 180 L1500 300 L1600 430 Z"/>
+                <path class="chip" d="M1600 180 L1500 300 L1600 430 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: 200px; --move-y: 350px; --rotation: 90deg;">
-                <path class="chip"
-                d="M1500 300 L1390 190 L1280 230 L1370 420 Z"/>
+                <path class="chip" d="M1500 300 L1390 190 L1280 230 L1370 420 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -300px; --move-y: 250px; --rotation: -60deg;">
-                <path class="chip"
-                d="M1280 230 L1190 330 L1070 370 L1170 490 L1370 420 Z"/>
+                <path class="chip" d="M1280 230 L1190 330 L1070 370 L1170 490 L1370 420 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -250px; --move-y: -300px; --rotation: 40deg;">
-                <path class="chip"
-                d="M1390 190 L1320 100 L1200 65 L1190 330 Z"/>
+                <path class="chip" d="M1390 190 L1320 100 L1200 65 L1190 330 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: 100px; --move-y: 350px; --rotation: 70deg;">
-                <path class="chip"
-                d="M1170 490 L1070 370 L970 470 L1060 670 Z"/>
+                <path class="chip" d="M1170 490 L1070 370 L970 470 L1060 670 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -350px; --move-y: 150px; --rotation: -45deg;">
-                <path class="chip"
-                d="M970 470 L850 500 L760 590 L900 680 L1060 670 Z"/>
+                <path class="chip" d="M970 470 L850 500 L760 590 L900 680 L1060 670 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -250px; --move-y: -350px; --rotation: 35deg;">
-                <path class="chip"
-                d="M850 500 L970 470 L850 230 L740 240 Z"/>
+                <path class="chip" d="M850 500 L970 470 L850 230 L740 240 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -400px; --move-y: 300px; --rotation: -70deg;">
-                <path class="chip"
-                d="M760 590 L640 620 L530 720 L680 790 L900 680 Z"/>
+                <path class="chip" d="M760 590 L640 620 L530 720 L680 790 L900 680 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -300px; --move-y: 250px; --rotation: 50deg;">
-                <path class="chip"
-                d="M530 720 L400 770 L270 890 L500 900 L680 790 Z"/>
+                <path class="chip" d="M530 720 L400 770 L270 890 L500 900 L680 790 Z"/>
             </g>
 
             <g class="glass-piece"
                style="--move-x: -350px; --move-y: -250px; --rotation: -50deg;">
-                <path class="chip"
-                d="M640 620 L530 540 L430 470 L310 490 L400 770 L530 720 Z"/>
+                <path class="chip" d="M640 620 L530 540 L430 470 L310 490 L400 770 L530 720 Z"/>
             </g>
 
         </g>
 
-        <!-- This small piece stays at the bottom-left corner -->
         <path class="bottom-left-piece"
         d="M0 900 L0 790 L45 815 L75 785 L105 830 L145 820 L175 900 Z"/>
 
@@ -827,13 +826,20 @@ function getStageThreeSVG() {
 }
 
 
+// SHOW THE CORRECT CRACK STAGE
+
 function showConcreteCrack(stage, animate = true) {
-    if (stage <= currentCrackStage) return;
+
+    if (stage === currentCrackStage) return;
 
     currentCrackStage = stage;
 
     crackElement.className = "";
     crackElement.innerHTML = "";
+
+    if (stage === 0) {
+        return;
+    }
 
     if (stage === 1) {
         crackElement.innerHTML = getStageOneSVG();
@@ -853,67 +859,44 @@ function showConcreteCrack(stage, animate = true) {
 
     if (stage === 2) {
         crackElement.innerHTML = getStageTwoSVG();
-        crackElement.className = "stage2";
+        crackElement.className = animate ? "stage2" : "stage2 no-animation";
     }
 
     if (stage === 3) {
         crackElement.innerHTML = getStageThreeSVG();
-        crackElement.className = "stage3";
+        crackElement.className = animate ? "stage3" : "stage3 no-animation";
     }
-
-    try {
-        localStorage.setItem(
-            CONCRETE_CRACK_STORAGE_KEY,
-            String(stage)
-        );
-    } catch (error) {}
 }
 
 
-// RESTORE CRACK STAGE AFTER REFRESH
+// CALCULATE STAGE FROM THE SHARED COUNTDOWN TARGET
 
-const CONCRETE_CRACK_STORAGE_KEY = "newYearConcreteCrackStage";
+function updateConcreteCrack(dutchSeconds, initialLoad = false) {
 
-try {
-    const savedStage = Number(
-        localStorage.getItem(CONCRETE_CRACK_STORAGE_KEY) || 0
-    );
+    let desiredStage = 0;
 
-    if (savedStage >= 1 && savedStage <= 3) {
-        showConcreteCrack(savedStage, false);
-    }
-} catch (error) {}
-
-
-// CHECK CRACK STAGES USING DUTCH COUNTDOWN
-
-function updateConcreteCrack(dutchSeconds) {
-
-    // 03:45:00
-    if (dutchSeconds <= 3 * 3600 + 45 * 60) {
-        showConcreteCrack(1);
-    }
-
-    // 03:05:00
-    if (dutchSeconds <= 3 * 3600 + 5 * 60) {
-        showConcreteCrack(2);
-    }
-
-    // 03:00:00
     if (dutchSeconds <= 3 * 3600) {
-        showConcreteCrack(3);
+        desiredStage = 3;
+    } else if (dutchSeconds <= 3 * 3600 + 5 * 60) {
+        desiredStage = 2;
+    } else if (dutchSeconds <= 3 * 3600 + 45 * 60) {
+        desiredStage = 1;
+    }
+
+    if (desiredStage !== currentCrackStage) {
+        showConcreteCrack(desiredStage, !initialLoad);
     }
 }
 
 
 // UPDATE ALL
 
-function updateAll() {
+function updateAll(initialLoad = false) {
 
     // DUTCH YEAR: GMT+1
     const dutch = getCountdown(1);
 
-    updateConcreteCrack(dutch.totalSeconds);
+    updateConcreteCrack(dutch.totalSeconds, initialLoad);
 
     displayCountdown("1", dutch.totalSeconds);
     handleDutchEvents(dutch);
@@ -1092,11 +1075,18 @@ function animateFireworks() {
 
 animateFireworks();
 
-updateAll();
-setInterval(updateAll, 1000);
+
+// INITIAL LOAD: SHOW THE CURRENT STAGE WITHOUT REPLAYING ANIMATION
+
+updateAll(true);
+
+// UPDATE EVERY SECOND
+
+setInterval(() => updateAll(false), 1000);
 
 </script>
 
 </body>
 </html>
+
 
