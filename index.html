@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +18,6 @@ body {
     color: white;
     overflow-x: hidden;
     background-color: #c51e32;
-
     background-image:
         radial-gradient(circle, #ffffff 2px, transparent 3px),
         repeating-linear-gradient(
@@ -29,7 +27,6 @@ body {
             rgba(255,255,255,0.12) 36px,
             rgba(255,255,255,0.12) 40px
         );
-
     background-size: 65px 65px, 100% 100%;
 }
 
@@ -49,13 +46,8 @@ body {
 }
 
 @keyframes float {
-    0%, 100% {
-        transform: translateY(0) rotate(-8deg);
-    }
-
-    50% {
-        transform: translateY(-9px) rotate(8deg);
-    }
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-9px) rotate(8deg); }
 }
 
 header {
@@ -94,8 +86,6 @@ h1 {
     letter-spacing: 1px;
 }
 
-/* MUSIC BUTTON */
-
 #musicButton {
     display: block;
     margin: 20px auto 0;
@@ -116,8 +106,6 @@ h1 {
     transform: scale(1.06);
     background: #ffe5e5;
 }
-
-/* COUNTDOWN */
 
 .countdowns {
     position: relative;
@@ -180,15 +168,8 @@ h1 {
 }
 
 @keyframes announcement {
-    from {
-        opacity: 0;
-        transform: scale(0.85);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .timer {
@@ -235,8 +216,6 @@ footer {
     letter-spacing: 2px;
 }
 
-/* FIREWORK CANVAS */
-
 #fireworks {
     position: fixed;
     inset: 0;
@@ -246,7 +225,84 @@ footer {
     z-index: 10;
 }
 
-/* MOBILE */
+/* PERMANENT GIFT WRAPPING TEAR */
+
+#giftTearLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.giftTear {
+    position: absolute;
+    top: 28%;
+    width: min(34vw, 430px);
+    height: min(45vh, 360px);
+    opacity: 0;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #c51e32 0 18px,
+            #ffffff 18px 36px
+        );
+    filter: drop-shadow(0 10px 12px rgba(60,0,0,.3));
+}
+
+.giftTear.left {
+    left: 16%;
+    transform-origin: left center;
+}
+
+.giftTear.right {
+    right: 16%;
+    transform-origin: right center;
+}
+
+.giftTear.left.show {
+    opacity: 1;
+    animation: tearLeft 2.8s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.giftTear.right.show {
+    opacity: 1;
+    animation: tearRight 2.8s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.giftTear.left.stayed {
+    opacity: 1;
+    transform: translate(-115px,-35px) rotate(-24deg) scale(1.12);
+}
+
+.giftTear.right.stayed {
+    opacity: 1;
+    transform: translate(115px,-35px) rotate(24deg) scale(1.12);
+}
+
+@keyframes tearLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0) scale(.65);
+    }
+    12% { opacity: 1; }
+    100% {
+        opacity: 1;
+        transform: translate(-115px,-35px) rotate(-24deg) scale(1.12);
+    }
+}
+
+@keyframes tearRight {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0) scale(.65);
+    }
+    12% { opacity: 1; }
+    100% {
+        opacity: 1;
+        transform: translate(115px,-35px) rotate(24deg) scale(1.12);
+    }
+}
 
 @media(max-width: 650px) {
     .countdowns {
@@ -265,6 +321,15 @@ footer {
     .time-unit {
         min-width: 58px;
     }
+
+    .giftTear {
+        width: 45vw;
+        height: 32vh;
+        top: 35%;
+    }
+
+    .giftTear.left { left: 3%; }
+    .giftTear.right { right: 3%; }
 }
 </style>
 </head>
@@ -274,7 +339,6 @@ footer {
 <div class="decorations" id="decorations"></div>
 
 <header>
-
     <div class="subtitle">
         🎄 THE MOST WONDERFUL TIME OF THE YEAR 🎄
     </div>
@@ -292,21 +356,15 @@ footer {
     <button id="musicButton">
         🔔 MUSIC: OFF
     </button>
-
 </header>
 
 <main class="countdowns">
 
-    <!-- DUTCH YEAR - GMT+1 -->
-
     <section class="countdown-card">
-
         <div class="timezone">DUTCH YEAR</div>
-
         <div id="dutchMessage" aria-live="polite"></div>
 
         <div class="timer">
-
             <div class="time-unit">
                 <div class="number" id="h1">00</div>
                 <div class="unit-label">HOURS</div>
@@ -325,19 +383,13 @@ footer {
                 <div class="number" id="s1">00</div>
                 <div class="unit-label">SECONDS</div>
             </div>
-
         </div>
-
     </section>
 
-    <!-- SLIME YEAR - GMT+3 -->
-
     <section class="countdown-card">
-
         <div class="timezone">SLIME YEAR</div>
 
         <div class="timer">
-
             <div class="time-unit">
                 <div class="number" id="h3">00</div>
                 <div class="unit-label">HOURS</div>
@@ -356,9 +408,7 @@ footer {
                 <div class="number" id="s3">00</div>
                 <div class="unit-label">SECONDS</div>
             </div>
-
         </div>
-
     </section>
 
 </main>
@@ -370,12 +420,11 @@ footer {
 </footer>
 
 <canvas id="fireworks"></canvas>
+<div id="giftTearLayer"></div>
 
 <script>
 
-// ====================================
 // CHRISTMAS DECORATIONS
-// ====================================
 
 const symbols = [
     "🎄", "🍬", "❄️", "🎁",
@@ -385,7 +434,6 @@ const symbols = [
 const decorations = document.getElementById("decorations");
 
 for (let i = 0; i < 45; i++) {
-
     const item = document.createElement("div");
 
     item.className = "decoration";
@@ -393,23 +441,15 @@ for (let i = 0; i < 45; i++) {
 
     item.style.left = Math.random() * 100 + "%";
     item.style.top = Math.random() * 100 + "%";
-
-    item.style.fontSize =
-        (17 + Math.random() * 15) + "px";
-
-    item.style.animationDelay =
-        Math.random() * 4 + "s";
-
-    item.style.animationDuration =
-        (3 + Math.random() * 3) + "s";
+    item.style.fontSize = (17 + Math.random() * 15) + "px";
+    item.style.animationDelay = Math.random() * 4 + "s";
+    item.style.animationDuration = (3 + Math.random() * 3) + "s";
 
     decorations.appendChild(item);
 }
 
 
-// ====================================
-// COUNTDOWN SYSTEM + DUTCH ANNOUNCEMENTS
-// ====================================
+// COUNTDOWN SYSTEM
 
 let previousDutchHourBucket = null;
 let oneHourAnnouncementDone = false;
@@ -460,32 +500,26 @@ function handleDutchEvents(dutch) {
     const currentYear = dutch.localYear;
     const totalSeconds = dutch.totalSeconds;
 
-    // Detect the moment DUTCH YEAR enters the new calendar year.
     if (lastDutchLocalYear === null) {
         lastDutchLocalYear = currentYear;
     } else if (currentYear !== lastDutchLocalYear) {
         lastDutchLocalYear = currentYear;
 
-        // New Year announcement; the countdown keeps running.
         showDutchAnnouncement("HAPPY NEW YEAR!");
 
-        // 25 large fireworks.
         for (let i = 0; i < 25; i++) {
             setTimeout(launchBigFirework, i * 180);
         }
 
-        // 100 small fireworks.
         for (let i = 0; i < 100; i++) {
             setTimeout(launchSmallFirework, i * 35);
         }
 
-        // Reset the hourly tracking for the new countdown year.
         previousDutchHourBucket = Math.ceil(totalSeconds / 3600);
         oneHourAnnouncementDone = false;
         return;
     }
 
-    // The one-hour announcement and five large fireworks.
     if (totalSeconds <= 3600 && !oneHourAnnouncementDone) {
         oneHourAnnouncementDone = true;
         showDutchAnnouncement("1 HOUR LEFT");
@@ -495,8 +529,6 @@ function handleDutchEvents(dutch) {
         }
     }
 
-    // One large firework whenever the remaining full-hour bucket decreases.
-    // The final one-hour threshold is handled separately above.
     const currentHourBucket = Math.ceil(totalSeconds / 3600);
 
     if (previousDutchHourBucket === null) {
@@ -513,21 +545,81 @@ function handleDutchEvents(dutch) {
     }
 }
 
+
+// GIFT TEAR EVENT AT 03:55:00
+
+const GIFT_TEAR_STORAGE_KEY = "newYearGiftTearAt355";
+let giftTearAlreadyChecked = false;
+
+function showGiftTear(animate = true) {
+    const layer = document.getElementById("giftTearLayer");
+
+    if (!layer || layer.dataset.created === "true") return;
+
+    layer.dataset.created = "true";
+
+    const left = document.createElement("div");
+    const right = document.createElement("div");
+
+    left.className = animate
+        ? "giftTear left show"
+        : "giftTear left stayed";
+
+    right.className = animate
+        ? "giftTear right show"
+        : "giftTear right stayed";
+
+    layer.appendChild(left);
+    layer.appendChild(right);
+
+    if (animate) {
+        left.addEventListener("animationend", () => {
+            left.className = "giftTear left stayed";
+        }, { once: true });
+
+        right.addEventListener("animationend", () => {
+            right.className = "giftTear right stayed";
+        }, { once: true });
+    }
+}
+
+// Restore the torn wrapping after a page refresh.
+try {
+    if (localStorage.getItem(GIFT_TEAR_STORAGE_KEY) === "true") {
+        showGiftTear(false);
+        giftTearAlreadyChecked = true;
+    }
+} catch (error) {}
+
+
 function updateAll() {
     // DUTCH YEAR: GMT+1
     const dutch = getCountdown(1);
+
+    // 03:55:00 remaining — NOT 04:00:00.
+    if (
+        dutch.totalSeconds <= (3 * 3600 + 55 * 60) &&
+        !giftTearAlreadyChecked
+    ) {
+        giftTearAlreadyChecked = true;
+
+        try {
+            localStorage.setItem(GIFT_TEAR_STORAGE_KEY, "true");
+        } catch (error) {}
+
+        showGiftTear(true);
+    }
+
     displayCountdown("1", dutch.totalSeconds);
     handleDutchEvents(dutch);
 
-    // SLIME YEAR: GMT+3 — normal countdown only.
+    // SLIME YEAR: GMT+3
     const slime = getCountdown(3);
     displayCountdown("3", slime.totalSeconds);
 }
 
 
-// ====================================
 // CHRISTMAS MUSIC PLAYER
-// ====================================
 
 const music = new Audio("christma12132131s.mp4");
 
@@ -537,29 +629,17 @@ music.volume = 0.5;
 const musicButton = document.getElementById("musicButton");
 
 musicButton.addEventListener("click", async () => {
-
     if (music.paused) {
-
         try {
-
             await music.play();
-
             musicButton.textContent = "🔔 MUSIC: ON";
-
         } catch (error) {
-
             musicButton.textContent = "🔔 CLICK TO PLAY";
-
         }
-
     } else {
-
         music.pause();
-
         musicButton.textContent = "🔔 MUSIC: OFF";
-
     }
-
 });
 
 music.addEventListener("ended", () => {
@@ -567,9 +647,7 @@ music.addEventListener("ended", () => {
 });
 
 
-// ====================================
 // FIREWORK SYSTEM
-// ====================================
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
@@ -592,7 +670,6 @@ window.addEventListener("resize", resizeCanvas);
 let particles = [];
 let rockets = [];
 
-// Large fireworks for hourly events and announcements.
 function launchBigFirework() {
     rockets.push({
         x: Math.random() * window.innerWidth,
@@ -606,7 +683,6 @@ function launchBigFirework() {
     });
 }
 
-// Smaller fireworks for the New Year celebration.
 function launchSmallFirework() {
     rockets.push({
         x: Math.random() * window.innerWidth,
@@ -643,7 +719,6 @@ function explode(x, y, color, count, big) {
 function animateFireworks() {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-    // Rockets
     for (let i = rockets.length - 1; i >= 0; i--) {
         const rocket = rockets[i];
 
@@ -673,7 +748,6 @@ function animateFireworks() {
         }
     }
 
-    // Explosion particles
     for (let i = particles.length - 1; i >= 0; i--) {
         const particle = particles[i];
 
@@ -710,7 +784,6 @@ function animateFireworks() {
 
 animateFireworks();
 
-// Start countdown after all event and fireworks functions are ready.
 updateAll();
 setInterval(updateAll, 1000);
 
@@ -718,6 +791,5 @@ setInterval(updateAll, 1000);
 
 </body>
 </html>
-
 
 
