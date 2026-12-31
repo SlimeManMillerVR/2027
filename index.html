@@ -272,42 +272,11 @@ footer {
 
 <main class="countdowns">
 
-    <!-- DUCK YEAR - GMT+3 -->
+    <!-- DUTCH YEAR - GMT+1 -->
 
     <section class="countdown-card">
 
-        <div class="timezone">DUCK YEAR</div>
-
-        <div class="timer">
-
-            <div class="time-unit">
-                <div class="number" id="h3">00</div>
-                <div class="unit-label">HOURS</div>
-            </div>
-
-            <div class="colon">:</div>
-
-            <div class="time-unit">
-                <div class="number" id="m3">00</div>
-                <div class="unit-label">MINUTES</div>
-            </div>
-
-            <div class="colon">:</div>
-
-            <div class="time-unit">
-                <div class="number" id="s3">00</div>
-                <div class="unit-label">SECONDS</div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- SLIME YEAR - GMT+1 -->
-
-    <section class="countdown-card">
-
-        <div class="timezone">SLIME YEAR</div>
+        <div class="timezone">DUTCH YEAR</div>
 
         <div class="timer">
 
@@ -334,6 +303,37 @@ footer {
 
     </section>
 
+    <!-- SLIME YEAR - GMT+3 -->
+
+    <section class="countdown-card">
+
+        <div class="timezone">SLIME YEAR</div>
+
+        <div class="timer">
+
+            <div class="time-unit">
+                <div class="number" id="h3">00</div>
+                <div class="unit-label">HOURS</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="m3">00</div>
+                <div class="unit-label">MINUTES</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="time-unit">
+                <div class="number" id="s3">00</div>
+                <div class="unit-label">SECONDS</div>
+            </div>
+
+        </div>
+
+    </section>
+
 </main>
 
 <footer>
@@ -351,14 +351,8 @@ footer {
 // ====================================
 
 const symbols = [
-    "🎄",
-    "🍬",
-    "❄️",
-    "🎁",
-    "⭐",
-    "🔔",
-    "🎅",
-    "🦌"
+    "🎄", "🍬", "❄️", "🎁",
+    "⭐", "🔔", "🎅", "🦌"
 ];
 
 const decorations = document.getElementById("decorations");
@@ -431,11 +425,11 @@ function updateCountdown(offset, prefix) {
 
 function updateAll() {
 
-    // DUCK YEAR: GMT+3
-    updateCountdown(3, "3");
-
-    // SLIME YEAR: GMT+1
+    // DUTCH YEAR: GMT+1
     updateCountdown(1, "1");
+
+    // SLIME YEAR: GMT+3
+    updateCountdown(3, "3");
 
 }
 
@@ -556,7 +550,6 @@ function explode(x, y, color) {
             vy: Math.sin(angle) * speed,
 
             life: 100,
-
             maxLife: 100,
 
             color: color
@@ -568,7 +561,7 @@ function explode(x, y, color) {
 }
 
 
-// ANIMATION
+// FIREWORK ANIMATION
 
 function animateFireworks() {
 
@@ -601,8 +594,6 @@ function animateFireworks() {
 
         ctx.fill();
 
-        // Explosion
-
         if (rocket.y <= rocket.targetY) {
 
             explode(
@@ -618,7 +609,7 @@ function animateFireworks() {
     }
 
 
-    // Explosion particles
+    // Particles
 
     for (let i = particles.length - 1; i >= 0; i--) {
 
@@ -628,7 +619,6 @@ function animateFireworks() {
         particle.y += particle.vy;
 
         particle.vy += 0.035;
-
         particle.vx *= 0.99;
 
         particle.life--;
@@ -651,9 +641,7 @@ function animateFireworks() {
         ctx.fill();
 
         if (particle.life <= 0) {
-
             particles.splice(i, 1);
-
         }
 
     }
@@ -678,25 +666,14 @@ function checkHourlyFireworks() {
 
     const now = Date.now();
 
-    // GMT+1
-
-    const time1 = new Date(
-        now + 1 * 3600000
-    );
-
-    // GMT+3
-
-    const time3 = new Date(
-        now + 3 * 3600000
-    );
-
+    const time1 = new Date(now + 1 * 3600000);
+    const time3 = new Date(now + 3 * 3600000);
 
     const key1 =
         time1.getUTCFullYear() + "-" +
         time1.getUTCMonth() + "-" +
         time1.getUTCDate() + "-" +
         time1.getUTCHours();
-
 
     const key3 =
         time3.getUTCFullYear() + "-" +
@@ -705,7 +682,7 @@ function checkHourlyFireworks() {
         time3.getUTCHours();
 
 
-    // GMT+1 NEW HOUR
+    // GMT+1: DUTCH YEAR
 
     if (
         time1.getUTCMinutes() === 0 &&
@@ -716,18 +693,13 @@ function checkHourlyFireworks() {
         lastGMT1Hour = key1;
 
         for (let i = 0; i < 5; i++) {
-
-            setTimeout(
-                launchFirework,
-                i * 400
-            );
-
+            setTimeout(launchFirework, i * 400);
         }
 
     }
 
 
-    // GMT+3 NEW HOUR
+    // GMT+3: SLIME YEAR
 
     if (
         time3.getUTCMinutes() === 0 &&
@@ -738,12 +710,7 @@ function checkHourlyFireworks() {
         lastGMT3Hour = key3;
 
         for (let i = 0; i < 5; i++) {
-
-            setTimeout(
-                launchFirework,
-                i * 400
-            );
-
+            setTimeout(launchFirework, i * 400);
         }
 
     }
