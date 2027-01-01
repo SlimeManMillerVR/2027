@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DUDUY</title>
+<title>NEW YEAR</title>
 
 <style>
 * {
@@ -19,8 +19,6 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     overflow: hidden;
 }
-
-/* START SCREEN */
 
 #startScreen {
     position: fixed;
@@ -42,10 +40,8 @@ body {
 }
 
 #startText:hover {
-    color: #aaaaaa;
+    color: #aaa;
 }
-
-/* COMPUTER SCENE */
 
 #computerScene {
     position: fixed;
@@ -136,8 +132,6 @@ body {
     transition: opacity .5s;
 }
 
-/* SCREEN ZOOM */
-
 #zoomOverlay {
     position: fixed;
     inset: 0;
@@ -147,8 +141,6 @@ body {
     z-index: 5;
     transition: opacity 1.5s;
 }
-
-/* QUESTION SCREEN */
 
 #questionScreen {
     position: fixed;
@@ -160,12 +152,8 @@ body {
 }
 
 @keyframes screenIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .topBar {
@@ -229,10 +217,8 @@ body {
     transform: translateX(5px);
 }
 
-.answer.selected {
-    background: #505050;
-    border-color: white;
-    color: white;
+.answer:active {
+    background: #555;
 }
 
 .answerLetter {
@@ -265,13 +251,9 @@ body {
 
 <body>
 
-<!-- START -->
-
 <div id="startScreen">
     <div id="startText">CLICK TO START</div>
 </div>
-
-<!-- COMPUTER -->
 
 <div id="computerScene">
     <div class="computer" id="computer">
@@ -292,8 +274,6 @@ body {
 
 <div id="zoomOverlay"></div>
 
-<!-- QUESTIONS -->
-
 <div id="questionScreen">
 
     <div class="topBar">
@@ -302,35 +282,15 @@ body {
 
     <div class="content">
 
-        <div class="questionNumber">QUESTION 01</div>
-
-        <div class="question">
-            What would you like to do?
+        <div class="questionNumber" id="questionNumber">
+            QUESTION 01
         </div>
 
-        <div class="answers">
-
-            <button class="answer" onclick="selectAnswer(this)">
-                <span class="answerLetter">A.</span>
-                Explore
-            </button>
-
-            <button class="answer" onclick="selectAnswer(this)">
-                <span class="answerLetter">B.</span>
-                Discover
-            </button>
-
-            <button class="answer" onclick="selectAnswer(this)">
-                <span class="answerLetter">C.</span>
-                Learn
-            </button>
-
-            <button class="answer" onclick="selectAnswer(this)">
-                <span class="answerLetter">D.</span>
-                Something else
-            </button>
-
+        <div class="question" id="question">
+            How did you get in here?
         </div>
+
+        <div class="answers" id="answers"></div>
 
     </div>
 
@@ -348,13 +308,41 @@ const questionScreen = document.getElementById("questionScreen");
 
 let started = false;
 
-// SHOW START TEXT AFTER 1 SECOND
+const questions = [
+    {
+        question: "How did you get in here?",
+        answers: [
+            "I don't really remember",
+            "How am I supposed to know gng",
+            "By the link",
+            "Just go away bro"
+        ]
+    },
+    {
+        question: "How is the server?",
+        answers: [
+            "Good",
+            "Meh",
+            "Bad",
+            "Why do you care"
+        ]
+    },
+    {
+        question: "COMING SOON!",
+        answers: [
+            "COMING SOON!",
+            "COMING SOON!",
+            "COMING SOON!",
+            "COMING SOON!"
+        ]
+    }
+];
+
+let currentQuestion = 0;
 
 setTimeout(() => {
     startText.style.opacity = "1";
 }, 1000);
-
-// START SEQUENCE
 
 startScreen.addEventListener("click", startSequence);
 
@@ -366,45 +354,71 @@ function startSequence() {
     startScreen.style.display = "none";
     computerScene.style.display = "flex";
 
-    // Computer appears
-    computer.style.transform = "scale(1)";
-
-    // Cable connects
     setTimeout(() => {
         plug.style.opacity = "1";
     }, 1200);
 
-    // Screen zoom
     setTimeout(() => {
         computer.style.transform = "scale(4)";
         computer.style.transition = "transform 2s ease-in";
     }, 2200);
 
-    // Enter computer screen
     setTimeout(() => {
         zoomOverlay.style.opacity = "1";
     }, 3900);
 
-    // Show questions
     setTimeout(() => {
         computerScene.style.display = "none";
         zoomOverlay.style.opacity = "0";
         questionScreen.style.display = "block";
-    }, 5200);
 
+        showQuestion();
+
+    }, 5200);
 }
 
-// ANSWER SELECTION
+function showQuestion() {
 
-function selectAnswer(button) {
+    const data = questions[currentQuestion];
 
-    document.querySelectorAll(".answer").forEach(answer => {
-        answer.classList.remove("selected");
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
+
+    document.getElementById("question").textContent =
+        data.question;
+
+    const answersContainer = document.getElementById("answers");
+
+    answersContainer.innerHTML = "";
+
+    data.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.innerHTML = `
+            <span class="answerLetter">
+                ${String.fromCharCode(65 + index)}.
+            </span>
+            ${answer}
+        `;
+
+        button.addEventListener("click", () => {
+
+            if (currentQuestion < questions.length - 1) {
+
+                currentQuestion++;
+
+                showQuestion();
+
+            }
+
+        });
+
+        answersContainer.appendChild(button);
+
     });
-
-    button.classList.add("selected");
-
-    console.log("Selected answer:", button.innerText.trim());
 
 }
 
@@ -412,6 +426,3 @@ function selectAnswer(button) {
 
 </body>
 </html>
-
-
-
